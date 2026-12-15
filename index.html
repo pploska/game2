@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        "players": {
+          "$pid": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['name','color','x','y','score','joinedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12" },
+            "color": { ".validate": "newData.isString() && newData.val().length <= 9" },
+            "x": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 800" },
+            "y": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
+            "score": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "joinedAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "coin": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['id','x','y'])"
+        },
+        "state": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['round','endsAt'])"
+        }
+      }
+    }
+  }
+}
