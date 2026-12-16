@@ -1,30 +1,408 @@
-{
-  "rules": {
-    "rooms": {
-      "$room": {
-        ".read": true,
-        "players": {
-          "$pid": {
-            ".write": true,
-            ".validate": "newData.hasChildren(['name','color','x','y','score','joinedAt'])",
-            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12" },
-            "color": { ".validate": "newData.isString() && newData.val().length <= 9" },
-            "x": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 800" },
-            "y": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
-            "score": { ".validate": "newData.isNumber() && newData.val() >= 0" },
-            "joinedAt": { ".validate": "newData.isNumber()" },
-            "$other": { ".validate": false }
-          }
-        },
-        "coin": {
-          ".write": true,
-          ".validate": "newData.hasChildren(['id','x','y'])"
-        },
-        "state": {
-          ".write": true,
-          ".validate": "newData.hasChildren(['round','endsAt'])"
-        }
-      }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سباق العملات</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#0f1226;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}
+  .card{background:#1a1f3d;border-radius:16px;padding:24px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  h1{font-size:28px;text-align:center;margin-bottom:6px}
+  .sub{text-align:center;color:#9aa3d1;margin-bottom:20px;font-size:14px}
+  input{width:100%;padding:12px 14px;border-radius:10px;border:2px solid #2d3566;background:#0f1226;color:#fff;font-size:16px;margin-bottom:10px;font-family:inherit}
+  input:focus{outline:none;border-color:#4cc9f0}
+  button{width:100%;padding:12px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin-bottom:8px;background:#4cc9f0;color:#0f1226}
+  button.alt{background:#2d3566;color:#fff}
+  button:disabled{opacity:.5;cursor:default}
+  .err{color:#ff7b8a;text-align:center;font-size:14px;min-height:20px;margin-top:4px}
+  #game{width:100%;max-width:1000px}
+  .top{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .stage{position:relative;flex:1 1 560px;min-width:0}
+  canvas{width:100%;display:block;border-radius:14px;background:#12163a;touch-action:none}
+  .side{flex:0 0 210px;background:#1a1f3d;border-radius:14px;padding:14px}
+  .side h3{font-size:14px;color:#9aa3d1;margin-bottom:8px}
+  .timer{font-size:40px;font-weight:bold;text-align:center;margin-bottom:6px}
+  .room{text-align:center;font-size:13px;color:#9aa3d1;margin-bottom:12px}
+  .room b{color:#fff;letter-spacing:2px}
+  ol{list-style:none}
+  li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #2d3566;font-size:14px}
+  li .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  li .s{font-weight:bold}
+  #overlay{position:absolute;inset:0;background:rgba(10,12,30,.82);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:8px}
+  #overlay h2{font-size:26px}
+  #overlay p{color:#c5cbee}
+  #overlay button{max-width:240px}
+  .code{font-size:32px;letter-spacing:6px;font-weight:bold;color:#ffd166}
+  .hint{font-size:12px;color:#9aa3d1;margin-top:8px;text-align:center}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="card" id="lobby">
+  <h1>🪙 سباق العملات</h1>
+  <p class="sub">العبوا مع أصحابكم مباشرة، من يجمع عملات أكثر في 60 ثانية يفوز</p>
+  <input id="nameInput" maxlength="12" placeholder="اسمك" autocomplete="off">
+  <button id="createBtn">إنشاء غرفة جديدة</button>
+  <input id="codeInput" maxlength="8" placeholder="أو اكتب رمز غرفة صديقك" autocomplete="off" style="text-transform:uppercase">
+  <button class="alt" id="joinBtn">دخول الغرفة</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="game" hidden>
+  <div class="top">
+    <div class="stage">
+      <canvas id="c" width="800" height="500"></canvas>
+      <div id="overlay"></div>
+    </div>
+    <div class="side">
+      <div class="timer" id="timer">--</div>
+      <div class="room">الغرفة: <b id="roomCode"></b></div>
+      <h3>الترتيب</h3>
+      <ol id="board"></ol>
+      <div class="hint">حرّك بأسهم الكيبورد أو WASD، وفي الجوال اسحب بإصبعك</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ===== ضع إعدادات مشروعك في Firebase هنا ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCUShbu2RqML7-4DICZf8XyM9B4hzbpdOQ",
+  authDomain: "ploska-ae755.firebaseapp.com",
+  databaseURL: "https://ploska-ae755-default-rtdb.firebaseio.com",
+  projectId: "ploska-ae755",
+  storageBucket: "ploska-ae755.firebasestorage.app",
+  messagingSenderId: "115680839911",
+  appId: "1:115680839911:web:1220fea64c03c3a9137a42",
+  measurementId: "G-H2ESYN5ZTE"
+};
+/* ============================================== */
+
+const $ = id => document.getElementById(id);
+const W = 800, H = 500, R = 16, SPEED = 280, ROUND_MS = 60000, MAX_PLAYERS = 8;
+const COLORS = ['#ff5d73','#ffb703','#4cc9f0','#80ed99','#c77dff','#ff9f1c','#2ec4b6','#f15bb5'];
+const configured = !firebaseConfig.apiKey.startsWith('YOUR');
+
+let db, roomRef, playerRef, coinRef, stateRef, code = '';
+let offset = 0;
+const me = { id: Math.random().toString(36).slice(2, 10), name: '', color: COLORS[0], x: W / 2, y: H / 2, score: 0 };
+let players = {}, coin = null, coinLoaded = false, state = null, lastRound = null, collecting = false;
+
+const now = () => Date.now() + offset;
+const rnd = (a, b) => Math.floor(a + Math.random() * (b - a));
+const newCoinPos = () => ({ x: rnd(40, W - 40), y: rnd(40, H - 40) });
+
+/* ---------- الدخول ---------- */
+const params = new URLSearchParams(location.search);
+if (params.get('room')) $('codeInput').value = params.get('room').toUpperCase();
+
+function cleanCode(s) { return s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); }
+function genCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 4; i++) s += chars[rnd(0, chars.length)];
+  return s;
+}
+function showErr(msg) { $('err').textContent = msg; }
+
+$('createBtn').onclick = () => join(genCode());
+$('joinBtn').onclick = () => {
+  const c = cleanCode($('codeInput').value);
+  if (c.length < 3) return showErr('اكتب رمز الغرفة (3 خانات أو أكثر)');
+  join(c);
+};
+
+async function join(roomCode) {
+  showErr('');
+  const name = $('nameInput').value.trim().slice(0, 12);
+  if (!name) return showErr('اكتب اسمك أول');
+  if (!configured) return showErr('لازم تحط إعدادات Firebase داخل الملف أول (firebaseConfig)');
+  $('createBtn').disabled = $('joinBtn').disabled = true;
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; });
+
+    code = roomCode;
+    roomRef = db.ref('rooms/' + code);
+    playerRef = roomRef.child('players/' + me.id);
+    coinRef = roomRef.child('coin');
+    stateRef = roomRef.child('state');
+
+    const snap = await roomRef.child('players').once('value');
+    if (snap.numChildren() >= MAX_PLAYERS) {
+      throw new Error('الغرفة ممتلئة (الحد الأقصى ' + MAX_PLAYERS + ' لاعبين)');
     }
+    me.name = name;
+    me.color = COLORS[snap.numChildren() % COLORS.length];
+    me.x = rnd(60, W - 60);
+    me.y = rnd(60, H - 60);
+    me.score = 0;
+
+    await playerRef.set({
+      name: me.name, color: me.color, x: Math.round(me.x), y: Math.round(me.y),
+      score: 0, joinedAt: firebase.database.ServerValue.TIMESTAMP
+    });
+    playerRef.onDisconnect().remove();
+    listen();
+
+    $('lobby').hidden = true;
+    $('game').hidden = false;
+    $('roomCode').textContent = code;
+    history.replaceState(null, '', '?room=' + code);
+    requestAnimationFrame(t => { last = t; loop(t); });
+  } catch (e) {
+    showErr(e.message || 'تعذّر الاتصال، تأكد من إعدادات Firebase');
+    $('createBtn').disabled = $('joinBtn').disabled = false;
   }
 }
+
+/* ---------- الاستماع للتغييرات ---------- */
+function hostId() {
+  const arr = Object.values(players).sort((a, b) => (a.joinedAt - b.joinedAt) || (a.id < b.id ? -1 : 1));
+  return arr.length ? arr[0].id : null;
+}
+const isHost = () => hostId() === me.id;
+
+function ensureCoin() {
+  if (coinLoaded && !coin && isHost()) {
+    const p = newCoinPos();
+    coinRef.transaction(cur => cur || { id: 1, x: p.x, y: p.y });
+  }
+}
+
+function listen() {
+  roomRef.child('players').on('value', s => {
+    const v = s.val() || {};
+    const next = {};
+    for (const id in v) {
+      const o = v[id], prev = players[id];
+      const x = Number(o.x) || 0, y = Number(o.y) || 0;
+      next[id] = {
+        id, name: String(o.name || '?').slice(0, 12), color: String(o.color || '#fff'),
+        x, y, score: Number(o.score) || 0, joinedAt: Number(o.joinedAt) || 0,
+        rx: prev ? prev.rx : x, ry: prev ? prev.ry : y
+      };
+    }
+    players = next;
+    ensureCoin();
+  });
+
+  coinRef.on('value', s => {
+    const v = s.val();
+    coinLoaded = true;
+    coin = v ? { id: v.id, x: v.x, y: v.y } : null;
+    ensureCoin();
+  });
+
+  stateRef.on('value', s => {
+    state = s.val();
+    if (state && state.round !== lastRound) {
+      lastRound = state.round;
+      me.score = 0;
+      playerRef.update({ score: 0 });
+    }
+  });
+}
+
+/* ---------- بدء الجولة (المضيف) ---------- */
+function startRound() {
+  if (!isHost()) return;
+  const round = (state ? state.round : 0) + 1;
+  const p = newCoinPos();
+  stateRef.set({ round, endsAt: now() + ROUND_MS });
+  coinRef.set({ id: (coin ? coin.id : 0) + 1, x: p.x, y: p.y });
+}
+
+function phase() {
+  if (!state) return 'lobby';
+  return now() < state.endsAt ? 'playing' : 'ended';
+}
+
+/* ---------- التحكم ---------- */
+const keys = {};
+let target = null;
+const cv = $('c'), ctx = cv.getContext('2d');
+
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+  keys[k] = true;
+});
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+function pointerPos(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+}
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); target = pointerPos(e); });
+cv.addEventListener('pointermove', e => { if (target) target = pointerPos(e); });
+['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { target = null; }));
+
+function move(dt) {
+  let dx = 0, dy = 0;
+  if (keys['arrowleft'] || keys['a']) dx -= 1;
+  if (keys['arrowright'] || keys['d']) dx += 1;
+  if (keys['arrowup'] || keys['w']) dy -= 1;
+  if (keys['arrowdown'] || keys['s']) dy += 1;
+  if (!dx && !dy && target) {
+    const tx = target.x - me.x, ty = target.y - me.y;
+    const d = Math.hypot(tx, ty);
+    if (d > 8) { dx = tx / d; dy = ty / d; }
+  }
+  const len = Math.hypot(dx, dy);
+  if (len > 0) {
+    me.x += (dx / len) * SPEED * dt;
+    me.y += (dy / len) * SPEED * dt;
+    me.x = Math.max(R, Math.min(W - R, me.x));
+    me.y = Math.max(R, Math.min(H - R, me.y));
+  }
+}
+
+/* ---------- جمع العملة ---------- */
+function collect() {
+  if (!coin || collecting || phase() !== 'playing') return;
+  if (Math.hypot(coin.x - me.x, coin.y - me.y) > R + 12) return;
+  collecting = true;
+  const seen = coin.id;
+  const p = newCoinPos();
+  coinRef.transaction(cur => {
+    if (cur && cur.id === seen) return { id: cur.id + 1, x: p.x, y: p.y };
+    return; // أحد سبقك عليها
+  }, (err, committed) => {
+    collecting = false;
+    if (!err && committed) {
+      me.score++;
+      playerRef.update({ score: me.score });
+    }
+  });
+}
+
+/* ---------- إرسال الموقع ---------- */
+let lastSend = 0, sentX = null, sentY = null;
+function send(t) {
+  if (t - lastSend < 80) return;
+  const x = Math.round(me.x), y = Math.round(me.y);
+  if (x === sentX && y === sentY) return;
+  lastSend = t; sentX = x; sentY = y;
+  playerRef.update({ x, y });
+}
+
+/* ---------- الرسم ---------- */
+function drawPlayer(x, y, color, name, isMe) {
+  ctx.beginPath();
+  ctx.arc(x, y, R, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  if (isMe) { ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
+  ctx.fillStyle = '#fff';
+  ctx.font = '14px Tahoma, Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText(name, x, y - R - 8);
+}
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,.05)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  if (coin) {
+    const pulse = 1 + Math.sin(t / 180) * 0.12;
+    ctx.save();
+    ctx.shadowColor = '#ffd166';
+    ctx.shadowBlur = 20;
+    ctx.beginPath();
+    ctx.arc(coin.x, coin.y, 12 * pulse, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffd166';
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#b8860b';
+    ctx.font = 'bold 14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('$', coin.x, coin.y + 5);
+  }
+
+  for (const id in players) {
+    if (id === me.id) continue;
+    const p = players[id];
+    p.rx += (p.x - p.rx) * 0.25;
+    p.ry += (p.y - p.ry) * 0.25;
+    drawPlayer(p.rx, p.ry, p.color, p.name, false);
+  }
+  drawPlayer(me.x, me.y, me.color, me.name, true);
+}
+
+/* ---------- الواجهة ---------- */
+let lastUI = 0;
+function refreshUI() {
+  const ph = phase();
+
+  $('timer').textContent = ph === 'playing' ? Math.max(0, Math.ceil((state.endsAt - now()) / 1000)) : '--';
+
+  const sorted = Object.values(players).sort((a, b) => b.score - a.score || a.joinedAt - b.joinedAt);
+  const board = $('board');
+  board.textContent = '';
+  sorted.forEach(p => {
+    const li = document.createElement('li');
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = p.color;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = p.name + (p.id === me.id ? ' (أنت)' : '');
+    const s = document.createElement('span'); s.className = 's'; s.textContent = p.id === me.id ? me.score : p.score;
+    li.append(dot, n, s);
+    board.append(li);
+  });
+
+  const ov = $('overlay');
+  if (ph === 'playing') { ov.hidden = true; return; }
+  ov.hidden = false;
+  ov.textContent = '';
+  const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; ov.append(el); return el; };
+  const host = isHost();
+
+  if (ph === 'lobby') {
+    add('h2', 'بانتظار اللاعبين');
+    add('p', 'شارك رمز الغرفة مع أصحابك');
+    add('div', code, 'code');
+    const cp = add('button', 'نسخ رابط الدعوة', 'alt');
+    cp.onclick = () => {
+      const link = location.origin + location.pathname + '?room=' + code;
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(
+        () => { cp.textContent = 'تم النسخ ✓'; }, () => { prompt('انسخ الرابط:', link); });
+    };
+    add('p', 'اللاعبين: ' + sorted.length + ' / ' + MAX_PLAYERS);
+  } else {
+    add('h2', 'انتهت الجولة 🏁');
+    const top = sorted[0];
+    const tie = sorted.length > 1 && sorted[1].score === top.score;
+    add('p', top.score === 0 ? 'ما أحد جمع عملات!' : tie ? 'تعادل بين المتصدرين 🤝' : '🏆 الفائز: ' + top.name + ' (' + top.score + ')');
+  }
+
+  if (host) {
+    const b = add('button', ph === 'lobby' ? 'ابدأ اللعبة' : 'جولة جديدة');
+    b.onclick = startRound;
+  } else {
+    add('p', 'بانتظار المضيف يبدأ الجولة...');
+  }
+}
+
+/* ---------- الحلقة الرئيسية ---------- */
+let last = 0;
+function loop(t) {
+  const dt = Math.min(0.05, (t - last) / 1000);
+  last = t;
+  move(dt);
+  collect();
+  send(t);
+  draw(t);
+  if (t - lastUI > 250) { lastUI = t; refreshUI(); }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
