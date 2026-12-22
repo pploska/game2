@@ -3,1017 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>الترتيب السري</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#041b18">
+<title>سبعة الحظ</title>
+<meta name="description" content="لعبة ورق جماعية أونلاين: اجمع سبعة أرقام مختلفة وتوقّف قبل أن يتكرر رقمك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1020;--card:#141a33;--card2:#1b2347;--line:#2b3566;--txt:#eef1ff;--mut:#97a2d6;--cy:#4cc9f0;--pk:#f15bb5;--gd:#ffd166;--gr:#80ed99;--rd:#ff6b81;--cell:clamp(42px,11.5vw,82px)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark}
-body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 520px at 90% -10%,#3a1f7a55,transparent),radial-gradient(800px 520px at -5% 110%,#0b5a7a55,transparent),var(--bg);color:var(--txt);min-height:100vh;min-height:100dvh;line-height:1.5}
-button{font-family:inherit;cursor:pointer;border:none;color:inherit}
-input,select{font-family:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font-size:20px}
-.logo{font-size:26px}
-.tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--mut)}
-.chip b{color:var(--txt);letter-spacing:2px}
-.panel{background:linear-gradient(180deg,#171e3c,#131931);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px #0006}
-.panel h3{font-size:16px;margin-bottom:12px;color:var(--cy)}
-.muted{color:var(--mut);font-size:13px}
-.btn{background:linear-gradient(135deg,var(--cy),#7b8cff);color:#0b1020;font-weight:800;font-size:16px;padding:12px 20px;border-radius:14px;transition:.15s;box-shadow:0 6px 18px #4cc9f033}
-.btn:hover:not(:disabled){transform:translateY(-1px)}
-.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.btn.big{width:100%;padding:15px;font-size:18px}
-.btn.alt{background:var(--card2);color:var(--txt);border:1px solid var(--line);box-shadow:none}
-.btn.gold{background:linear-gradient(135deg,var(--gd),#ff9f1c)}
-.btn.sm,.ghost.sm{padding:7px 12px;font-size:13px;border-radius:10px}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:8px 14px}
-.ghost:hover{color:var(--txt);border-color:var(--cy)}
-input[type=text],input:not([type]),select{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#0d1329;color:var(--txt);font-size:16px}
-input:focus,select:focus{outline:none;border-color:var(--cy)}
-select:disabled{opacity:.6}
-.err{color:var(--rd);font-size:14px;min-height:20px;margin-top:6px;text-align:center}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.stack{display:flex;flex-direction:column;gap:10px}
-
-/* home */
-.hero{text-align:center;padding:26px 0 10px}
-.hero h1{font-size:clamp(30px,7vw,48px);font-weight:800;background:linear-gradient(90deg,var(--cy),var(--pk),var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);margin-top:6px}
-.hero .shapes{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.divider{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:4px 0}
-.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
-.rules{padding-inline-start:20px;color:var(--mut);font-size:14px;display:flex;flex-direction:column;gap:4px}
-
-/* lobby */
-.prow{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#0d1329;border:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
-.prow.org{border-color:var(--gd);background:#1d1a2e}
-.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0b1020;flex:none}
-.pname{flex:1;min-width:80px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
-.badge.gold{background:#3a2f10;color:var(--gd);border-color:#6b5316}
-.badge.cy{background:#0f2f3d;color:var(--cy);border-color:#1d5368}
-.mini-btn{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--txt)}
-.mini-btn:hover:not(:disabled){border-color:var(--cy)}
-.mini-btn.on{background:var(--gd);color:#0b1020;border-color:var(--gd);font-weight:800}
-.mini-btn.danger:hover{border-color:var(--rd);color:var(--rd)}
-.mini-btn:disabled{opacity:.4;cursor:default}
-.orow{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#0d1329;border-radius:12px;margin-bottom:6px;border:1px solid var(--line)}
-.orow .no{width:26px;height:26px;border-radius:50%;background:var(--cy);color:#0b1020;display:grid;place-items:center;font-weight:800;font-size:13px}
-.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.setcard{background:#0d1329;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;color:var(--txt)}
-.setcard.on{border-color:var(--cy);box-shadow:0 0 0 3px #4cc9f033}
-.setcard:disabled{opacity:1;cursor:default}
-.setcard .prev{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-bottom:6px;min-height:30px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{background:#0d1329;padding:9px 18px;font-weight:700;color:var(--mut)}
-.seg button.on{background:var(--cy);color:#0b1020}
-.seg button:disabled{cursor:default}
-.invite{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.code{font-size:30px;font-weight:800;letter-spacing:6px;color:var(--gd)}
-
-/* items */
-.gfx{display:grid;place-items:center;line-height:1}
-.gfx svg{width:100%;height:100%}
-.mini{display:inline-block;width:30px;height:30px}
-.mini .gfx{width:100%;height:100%;font-size:22px}
-
-/* arranger */
-.arranger{display:flex;flex-direction:column;gap:16px;align-items:center}
-.slots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-@media(max-width:520px){.slots{gap:8px}.tray{gap:6px;padding:8px}}
-.slot{position:relative;width:var(--cell);height:calc(var(--cell)*1.18);border:2px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;transition:.15s}
-.slot .num{position:absolute;top:-10px;right:-6px;background:var(--card2);border:1px solid var(--line);color:var(--mut);font-size:11px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;z-index:2}
-.slot.filled{border-style:solid;border-color:#3a4690;background:rgba(76,201,240,.07)}
-.slot.over{border-color:var(--cy);box-shadow:0 0 0 3px #4cc9f055;transform:scale(1.06)}
-.slot .x{position:absolute;bottom:-9px;left:-7px;width:22px;height:22px;border-radius:50%;background:#3a1d2c;border:1px solid #7a2c44;color:#ff9fb0;font-size:11px;z-index:2;display:grid;place-items:center}
-.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:calc(var(--cell)*1.1);padding:12px;border-radius:18px;background:rgba(0,0,0,.25);width:100%}
-.tray .hint{color:var(--mut);font-size:13px}
-.item{width:calc(var(--cell)*.9);height:calc(var(--cell)*1.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .15s}
-.item .gfx{width:58%;aspect-ratio:1;font-size:calc(var(--cell)*.44)}
-.item .lbl{font-size:10.5px;color:var(--mut);pointer-events:none}
-.slot .item{width:100%;height:100%;border:none;background:transparent}
-.item.sel{outline:2px solid var(--gd);box-shadow:0 0 16px #ffd16699}
-.item.dragging{opacity:.25}
-.ghost-item{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 10px 18px #000a);background:var(--card2);border:1px solid var(--cy)!important}
-.ro .item{cursor:default}
-.ro .tray{display:none}
-.ro .slot .x{display:none}
-.shake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-
-/* play */
-.banner{padding:14px;border-radius:16px;text-align:center;font-weight:800;font-size:18px;background:var(--card2);border:1px solid var(--line);margin-bottom:10px}
-.banner.mine{background:linear-gradient(90deg,var(--cy),#c77dff);color:#0b1020;border:none;animation:pulse 1.6s infinite}
-.banner.done{background:#2a2410;border-color:#6b5316;color:var(--gd)}
-@keyframes pulse{50%{transform:scale(1.015);box-shadow:0 0 24px #4cc9f066}}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
-.pchip{padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px}
-.pchip.cur{background:var(--cy);color:#0b1020;font-weight:800;border-color:var(--cy)}
-.pchip.me{border-color:var(--gd)}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.prog{margin-bottom:16px}
-.prog .t{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px;gap:8px;flex-wrap:wrap}
-.bar{height:10px;border-radius:99px;background:#0d1329;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .5s}
-.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.actions .btn{flex:1;min-width:140px}
-.hist{max-height:540px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-inline-end:4px}
-.hrow{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"n p s" "q q q";gap:6px 10px;align-items:center;padding:10px;border-radius:14px;background:#0d1329;border:1px solid var(--line)}
-.hrow.win{border-color:var(--gr);background:#10281d}
-.hn{grid-area:n;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;color:var(--mut)}
-.hp{grid-area:p;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hs{grid-area:q;display:flex;gap:4px;flex-wrap:wrap}
-.score{grid-area:s;font-weight:800;padding:4px 12px;border-radius:999px;color:#0b1020}
-.empty{color:var(--mut);text-align:center;padding:20px;font-size:14px}
-.warn{background:#3a1d2c;border:1px solid #7a2c44;color:#ffb3c0;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-
-/* layers */
-#layer{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(6,9,22,.8);backdrop-filter:blur(6px);padding:16px;overflow:auto}
-#layer.on{display:flex}
-.modal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;max-width:480px;width:100%;text-align:center;animation:pop .35s;margin:auto}
-@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-.modal h2{margin:6px 0 8px}
-.modal .bigscore{font-size:64px;font-weight:800;color:var(--gd);line-height:1.1;margin:6px 0}
-.trophy{font-size:64px}
-.reveal{margin:14px 0;padding:12px;border-radius:16px;background:#0d1329;border:1px solid var(--line)}
-.reveal .rl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.reveal .ri{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut)}
-.reveal .ri .mini{width:44px;height:44px}
-.reveal .ri .mini .gfx{font-size:32px}
-#flash{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:60;transition:.25s}
-#flash.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.pop{background:linear-gradient(135deg,#1b2347,#2a1b5a);border:2px solid var(--cy);padding:18px 34px;border-radius:24px;text-align:center;box-shadow:0 20px 50px #000a}
-.pop b{display:block;font-size:44px;color:var(--gd)}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
-#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:92vw}
-.toast{background:#222a55;border:1px solid var(--line);padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px #0008;transition:opacity .4s}
-.toast.err{background:#5a1f2e;border-color:var(--rd)}
-.toast.out{opacity:0}
-.endbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:40}
-.dots span{animation:blink 1.2s infinite;display:inline-block}
-.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
-@keyframes blink{50%{opacity:.2}}
+/* ============================================================
+   سبعة الحظ — هوية بصرية أصلية: جوخ أخضر بترولي + نحاس + بطاقات عاجية
+   ============================================================ */
+:root{
+  --felt-0:#041b18; --felt-1:#06302a; --felt-2:#0c4a40;
+  --brass:#d9b35b; --brass-hi:#f6e3a6; --brass-lo:#8f6a22;
+  --ivory:#f7f0df; --ink:#16130f;
+  --coral:#ff5b4f; --ice:#a6e0ff; --jade:#6fe0b0;
+  --text:#f3ecd8; --mute:#9bb8ad; --line:rgba(217,179,91,.34);
+  --display:"Reem Kufi","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,sans-serif;
+  --leaf:6px 26px 6px 26px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--body);color:var(--text);line-height:1.55;
+  background:
+    radial-gradient(1100px 640px at 50% -12%,#10624f 0%,transparent 62%),
+    radial-gradient(800px 520px at 105% 105%,#06362f 0%,transparent 60%),
+    var(--felt-0);}
+body::before{content:"";position:fixed;inset:7px;border:1px solid var(--line);border-radius:10px;pointer-events:none;z-index:2;
+  mask:linear-gradient(#000,#000)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:0}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass-hi);outline-offset:3px}
 [hidden]{display:none!important}
+.wrap{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+
+/* ---------- لوحات وأزرار ---------- */
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--leaf);padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.btn{font:700 1.05rem var(--display);border:0;padding:.78em 1.5em;border-radius:var(--leaf);color:#2a1d05;cursor:pointer;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass) 55%,var(--brass-lo));box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 20px rgba(0,0,0,.4);transition:transform .12s,filter .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover:not(:disabled){border-color:var(--brass);background:rgba(217,179,91,.08)}
+.btn.sm{font-size:.9rem;padding:.5em 1em}
+.btn.wide{width:100%}
+input[type=text],input:not([type]){width:100%;padding:.8em 1em;border-radius:8px 18px 8px 18px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:600 1.05rem var(--body)}
+input::placeholder{color:#7f9b90}
+input:focus{outline:none;border-color:var(--brass-hi);box-shadow:0 0 0 3px rgba(217,179,91,.2)}
+.err{color:#ff9f95;min-height:1.4em;margin-top:8px;font-size:.95rem}
+.muted{color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:.4em;padding:.28em .85em;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid var(--line);font-size:.88rem}
+.chip b{font-family:var(--display);color:var(--brass-hi);letter-spacing:.12em}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;padding:0}
+.icon-btn:hover{border-color:var(--brass)}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:var(--brass-hi);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.avatar{display:block;flex:none}
+
+/* ---------- الشاشة الرئيسية ---------- */
+.home{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;min-height:calc(100dvh - 90px)}
+.hero{text-align:start}
+.hero .logo{width:96px;height:96px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.hero h1{font-size:clamp(3rem,9vw,5.6rem);line-height:1.05;margin:10px 0 6px;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass) 60%,var(--brass-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font:600 1.35rem var(--display);color:var(--text);margin:0 0 18px}
+.hero p{max-width:34ch;color:var(--mute);margin:0 0 22px}
+.hero-cards{position:relative;height:210px;max-width:430px}
+.hero-cards .card{position:absolute;top:0;--card-w:112px;transition:transform .4s}
+.hero-cards .card:nth-child(1){inset-inline-start:0;transform:rotate(-12deg) translateY(18px)}
+.hero-cards .card:nth-child(2){inset-inline-start:70px;transform:rotate(-4deg)}
+.hero-cards .card:nth-child(3){inset-inline-start:140px;transform:rotate(5deg) translateY(4px)}
+.hero-cards .card:nth-child(4){inset-inline-start:210px;transform:rotate(13deg) translateY(20px)}
+.hero-cards .card:nth-child(5){inset-inline-start:280px;transform:rotate(19deg) translateY(44px)}
+.entry{display:flex;flex-direction:column;gap:14px}
+.entry h3{font-size:1.15rem;color:var(--brass-hi)}
+.avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.av-pick{padding:3px;border-radius:50%;border:2px solid transparent;background:none;cursor:pointer;line-height:0;transition:transform .12s}
+.av-pick:hover{transform:scale(1.08)}
+.av-pick[aria-pressed=true]{border-color:var(--brass-hi);box-shadow:0 0 0 3px rgba(217,179,91,.22)}
+.av-pick .avatar{width:100%;height:auto}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:.9rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px;align-items:stretch}
+.row>input{flex:1}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- الغرفة ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.35rem var(--display);color:var(--brass-hi)}
+.brand .logo{width:38px;height:38px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.codebox{text-align:center}
+.codebox .lbl{color:var(--mute);font-size:.95rem}
+.codebox .code{font:800 3rem var(--display);letter-spacing:.22em;color:var(--brass-hi);margin:2px 0 10px;padding-inline-start:.22em}
+.codebox .btn{margin:3px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.pcard{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px 18px 6px 18px;background:rgba(0,0,0,.2);position:relative;animation:seatIn .35s both}
+@keyframes seatIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.pcard .avatar{width:44px;height:44px}
+.pcard .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .sub{font-size:.8rem;color:var(--mute)}
+.pcard .x{position:absolute;top:4px;inset-inline-end:6px;border:0;background:none;color:#ff9f95;cursor:pointer;font-size:1.1rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px var(--jade);margin-inline-end:6px}
+.dot.off{background:#7b6a60;box-shadow:none}
+.crown{width:16px;height:16px;vertical-align:-2px;fill:var(--brass-hi);margin-inline-start:4px}
+.start-note{margin:10px 0 0;color:var(--mute);font-size:.92rem}
+
+/* ---------- البطاقات ---------- */
+.card{--cw:var(--card-w,64px);position:relative;flex:none;width:var(--cw);height:calc(var(--cw)*1.42);border-radius:calc(var(--cw)*.12);
+  background:var(--ivory);color:var(--ink);font-family:var(--display);user-select:none;overflow:hidden;
+  box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.16) rgba(0,0,0,.55),inset 0 0 0 calc(var(--cw)*.035) var(--ivory),inset 0 0 0 calc(var(--cw)*.05) rgba(22,19,15,.2)}
+.card .idx{position:absolute;font-weight:800;font-size:calc(var(--cw)*.2);line-height:1;color:var(--cc,var(--ink));z-index:2}
+.card .idx.tl{top:calc(var(--cw)*.17);inset-inline-start:calc(var(--cw)*.1)}
+.card .idx.br{bottom:calc(var(--cw)*.09);inset-inline-end:calc(var(--cw)*.1);transform:rotate(180deg)}
+.card .big{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;line-height:1;z-index:1}
+.card.num{--cc:color-mix(in srgb,var(--c) 72%,#14110d)}
+.card.num::before{content:"";position:absolute;inset:0 0 auto 0;height:calc(var(--cw)*.13);background:var(--c);z-index:2}
+.card.num .burst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 56%,color-mix(in srgb,var(--c) 22%,transparent) 0 6deg,transparent 6deg 12deg);
+  -webkit-mask:radial-gradient(circle at 50% 56%,#000 18%,transparent 74%);mask:radial-gradient(circle at 50% 56%,#000 18%,transparent 74%)}
+.card.num .big{font-size:calc(var(--cw)*.8);padding-top:calc(var(--cw)*.12);color:var(--cc);text-shadow:0 calc(var(--cw)*.025) 0 rgba(255,255,255,.7),0 calc(var(--cw)*.07) calc(var(--cw)*.1) color-mix(in srgb,var(--c) 45%,transparent)}
+.card.num.two .big{font-size:calc(var(--cw)*.58)}
+.card.num.seven{box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.16) rgba(0,0,0,.55),inset 0 0 0 calc(var(--cw)*.035) var(--ivory),inset 0 0 0 calc(var(--cw)*.07) var(--brass)}
+.card.mod{--cc:var(--brass-hi);background:linear-gradient(160deg,#0d3a34,#06201c);color:var(--brass-hi)}
+.card.mod .foil{position:absolute;inset:calc(var(--cw)*.07);border:1px solid var(--brass);border-radius:calc(var(--cw)*.08);
+  background:repeating-linear-gradient(135deg,transparent 0 calc(var(--cw)*.07),rgba(217,179,91,.13) calc(var(--cw)*.07) calc(var(--cw)*.085))}
+.card.mod .big{font-size:calc(var(--cw)*.5);background:linear-gradient(180deg,var(--brass-hi),var(--brass));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:calc(var(--cw)*.1)}
+.card.mod .cap{position:absolute;bottom:calc(var(--cw)*.1);inset-inline:0;text-align:center;font-size:calc(var(--cw)*.115);color:var(--brass);font-family:var(--body);z-index:2}
+.card.mod.x2{background:linear-gradient(160deg,#1d1612,#080605)}
+.card.mod.x2 .foil{border-color:var(--coral);background:repeating-linear-gradient(45deg,transparent 0 calc(var(--cw)*.07),rgba(255,91,79,.14) calc(var(--cw)*.07) calc(var(--cw)*.085))}
+.card.mod.x2 .big{background:linear-gradient(180deg,#ffd9d2,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.mod.x2 .idx,.card.mod.x2 .cap{color:#ff9f95}
+.card.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--cw)*.03);padding:calc(var(--cw)*.1)}
+.card.act .art{width:58%;height:auto;color:var(--cc);z-index:1;margin-top:calc(var(--cw)*.1)}
+.card.act .name{font-size:calc(var(--cw)*.17);color:var(--cc);z-index:1;line-height:1.1;text-align:center}
+.card.act .cap{font-size:calc(var(--cw)*.105);color:var(--cc);opacity:.75;z-index:1;font-family:var(--body);font-weight:700;letter-spacing:.04em}
+.card.act .idx{font-size:calc(var(--cw)*.14);opacity:.8}
+.card.freeze{--cc:#0e4a72;background:linear-gradient(165deg,#f0fbff,#a5dcf6 58%,#62aedb)}
+.card.flip3{--cc:#38258f;background:linear-gradient(165deg,#f4edff,#bca4f4 58%,#7660cf)}
+.card.second{--cc:#86302a;background:linear-gradient(165deg,#fff3ee,#f4bba9 58%,#d58170)}
+.card.act::after{content:"";position:absolute;inset:calc(var(--cw)*.06);border-radius:calc(var(--cw)*.08);border:1px solid color-mix(in srgb,var(--cc) 45%,transparent);pointer-events:none}
+.card.back{background:radial-gradient(circle at 50% 50%,#0f5f50,#06302a 72%);
+  background-image:repeating-linear-gradient(45deg,rgba(217,179,91,.38) 0 1px,transparent 1px calc(var(--cw)*.14)),repeating-linear-gradient(-45deg,rgba(217,179,91,.38) 0 1px,transparent 1px calc(var(--cw)*.14)),radial-gradient(circle at 50% 50%,#0f5f50,#06302a 72%);
+  display:grid;place-items:center}
+.card.back .emblem{display:grid;place-items:center;width:46%;aspect-ratio:1;transform:rotate(45deg);background:#06302a;border:calc(var(--cw)*.025) solid var(--brass);font-size:0}
+.card.back .emblem::before{content:"7";transform:rotate(-45deg);font:800 calc(var(--cw)*.3) var(--display);color:var(--brass-hi)}
+.card.dup{outline:calc(var(--cw)*.04) solid var(--coral);outline-offset:calc(var(--cw)*-.04);filter:saturate(.5)}
+
+/* ---------- طاولة اللعب ---------- */
+.game{position:relative;z-index:3;padding:12px 14px 120px;max-width:1280px;margin:0 auto}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hud .brand{margin-inline-end:auto}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.stage{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:18px 22px;margin-bottom:14px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(15,95,80,.55),rgba(4,27,24,.4) 70%);overflow:hidden}
+.pile{position:relative;--card-w:70px;width:70px;height:calc(70px*1.42)}
+.pile .card{position:absolute;inset:0}
+.pile .card:nth-child(1){transform:translate(-4px,-4px)}.pile .card:nth-child(2){transform:translate(-2px,-2px)}
+.pile .n{position:absolute;bottom:-12px;inset-inline:0;text-align:center;font:700 .85rem var(--display);color:var(--brass-hi);z-index:3;text-shadow:0 1px 4px #000}
+.pile.discard .card{filter:grayscale(.6) brightness(.7)}
+.pile.discard .card.ph{opacity:.35;background:transparent;box-shadow:none;border:1px dashed var(--line)}
+.show{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:calc(112px*1.42 + 34px)}
+.show .slot{--card-w:112px;width:112px;height:calc(112px*1.42);display:grid;place-items:center}
+.show .slot .ph{width:100%;height:100%;border:1px dashed var(--line);border-radius:14px}
+.show .slot .card{animation:showIn .62s cubic-bezier(.2,.9,.25,1) both}
+@keyframes showIn{0%{transform:translateY(-60px) rotateY(100deg) scale(.6);opacity:0}60%{transform:translateY(6px) rotateY(-8deg) scale(1.06);opacity:1}100%{transform:none}}
+.caption{min-height:2.6em;text-align:center;font:600 1.05rem var(--display);color:var(--text);max-width:34ch}
+.caption.bad{color:#ffaba3}.caption.good{color:var(--brass-hi)}.caption.ice{color:var(--ice)}
+.turnline{position:absolute;top:10px;inset-inline:0;text-align:center;font-size:.85rem;color:var(--mute)}
+
+/* المقاعد */
+.rail{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-content:start;max-height:calc(100dvh - 150px);overflow:auto;padding:2px 4px 8px 2px}
+.rail:empty{display:none}
+.seat{--card-w:30px;position:relative;padding:10px 10px 12px;border:1px solid var(--line);border-radius:6px 20px 6px 20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.18));transition:box-shadow .25s,border-color .25s,opacity .3s}
+.seat.me{--card-w:68px;padding:14px 16px 16px;margin-bottom:14px;border-color:rgba(246,227,166,.55)}
+.seat .head{display:flex;align-items:center;gap:8px}
+.seat .head .avatar{width:34px;height:34px}
+.seat.me .head .avatar{width:50px;height:50px}
+.seat .who{min-width:0;flex:1}
+.seat .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px;font-size:.95rem}
+.seat.me .nm{font-size:1.15rem}
+.seat .tot{font:700 .78rem var(--body);color:var(--mute)}
+.seat .tot b{font:800 1.05rem var(--display);color:var(--brass-hi)}
+.seat.me .tot b{font-size:1.4rem}
+.goal{height:4px;border-radius:4px;background:rgba(0,0,0,.4);margin:8px 0 8px;overflow:hidden}
+.goal i{display:block;height:100%;background:linear-gradient(90deg,var(--brass-lo),var(--brass-hi));transition:width .6s}
+.meter{display:flex;gap:4px;align-items:center;margin-bottom:8px}
+.pip{width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--brass);background:rgba(0,0,0,.35);flex:none;transition:background .3s,box-shadow .3s}
+.pip.on{background:var(--pc);border-color:#fff8;box-shadow:0 0 8px var(--pc)}
+.seat.me .pip{width:16px;height:16px;margin-inline:2px}
+.meter .cnt{margin-inline-start:auto;font:700 .78rem var(--display);color:var(--mute)}
+.hand{display:flex;flex-wrap:wrap;gap:4px;min-height:calc(var(--card-w)*1.42)}
+.seat:not(.me) .hand{gap:0}
+.seat:not(.me) .hand .card{margin-inline-end:calc(var(--card-w)*-.28)}
+.seat:not(.me) .hand .card:last-child{margin-inline-end:0}
+.hand .card.fresh{animation:dealIn .55s cubic-bezier(.2,.9,.25,1) both}
+@keyframes dealIn{from{transform:translate(var(--fx,0),var(--fy,-90px)) rotate(-14deg) scale(.55);opacity:0}to{transform:none;opacity:1}}
+.hand .empty{align-self:center;color:var(--mute);font-size:.85rem;padding:0 4px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.pill{font:700 .76rem var(--body);padding:.15em .75em;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.3);white-space:nowrap}
+.pill.active{color:var(--jade);border-color:rgba(111,224,176,.5)}
+.pill.stayed{color:var(--brass-hi)}
+.pill.frozen{color:var(--ice);border-color:rgba(166,224,255,.5)}
+.pill.busted{color:#ffaba3;border-color:rgba(255,91,79,.5)}
+.pill.out{color:var(--mute)}
+.live{font:800 1rem var(--display);color:var(--text)}
+.live small{font:600 .72rem var(--body);color:var(--mute);margin-inline-start:3px}
+.seat.turn{border-color:var(--brass-hi);box-shadow:0 0 0 1px var(--brass-hi),0 0 30px rgba(246,227,166,.28)}
+.seat.turn::before{content:"";position:absolute;top:-7px;inset-inline-start:50%;width:12px;height:12px;background:var(--brass-hi);transform:translateX(50%) rotate(45deg);box-shadow:0 0 12px var(--brass-hi)}
+.seat.st-stayed .hand{opacity:.62}
+.seat.st-frozen{border-color:rgba(166,224,255,.7)}
+.seat.st-frozen .hand{filter:saturate(.7) brightness(1.05)}
+.seat.st-frozen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(166,224,255,.28),transparent 55%,rgba(166,224,255,.16))}
+.seat.st-busted{opacity:.78;border-color:rgba(255,91,79,.5)}
+.seat.st-busted .hand .card:not(.dup){filter:grayscale(.85) brightness(.7);transform:rotateX(0) scaleY(.98)}
+.seat.st-out{opacity:.45}
+.seat.hit-shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.badge{display:inline-grid;place-items:center;font:800 .66rem var(--display);padding:.05em .55em;border-radius:99px;background:var(--brass);color:#2a1d05}
+.badge.you{background:var(--jade)}
+.badge.off{background:#7b6a60;color:#fff}
+
+/* الأزرار السفلية */
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(2,18,16,.96) 55%,transparent)}
+.dock-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(100px,1.1fr) 1fr;gap:12px;align-items:center}
+.act-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1;padding:.7em 1em}
+.act-btn b{font:800 1.6rem var(--display);letter-spacing:.08em}
+.act-btn small{font:700 .85rem var(--body);opacity:.85}
+.act-btn.stay{background:linear-gradient(180deg,#fffaf0,#e5dcc4 70%,#c5b998);color:#1d170d}
+.dock .msg{text-align:center;font:700 .95rem var(--display);color:var(--text);min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.dock .msg.mine{color:var(--brass-hi)}
+.dock .skip{grid-column:1/-1;justify-self:center;margin-top:-2px}
+.banner-warn{background:rgba(255,91,79,.16);border:1px solid rgba(255,91,79,.5);color:#ffcbc5;padding:8px 14px;border-radius:10px;margin-bottom:12px;text-align:center}
+
+/* النوافذ */
+.modal-bg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(2,14,12,.78);backdrop-filter:blur(5px);overflow:auto;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(180deg,#0e3d35,#082a24);border:1px solid var(--brass);border-radius:8px 30px 8px 30px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .35s cubic-bezier(.2,.9,.25,1)}
+@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.modal h2{font-size:1.7rem;color:var(--brass-hi);margin-bottom:6px}
+.modal .lead{color:var(--mute);margin:0 0 14px}
+.modal .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.modal .actions .btn{flex:1;min-width:140px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px 18px 6px 18px;background:rgba(0,0,0,.25);cursor:pointer;text-align:start;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--brass-hi);transform:translateY(-2px)}
+.opt .avatar{width:40px;height:40px}
+.opt .t{font-weight:800}.opt .s{font-size:.8rem;color:var(--mute)}
+.opt.self{border-style:dashed}
+.target-head{display:flex;gap:16px;align-items:center}
+.target-head .card{--card-w:78px}
+table.res{width:100%;border-collapse:collapse;font-size:.95rem}
+table.res th{font:700 .8rem var(--body);color:var(--mute);text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.res td{padding:8px;border-bottom:1px solid rgba(217,179,91,.14);vertical-align:middle}
+table.res td.num{font:800 1.05rem var(--display);text-align:center}
+table.res tr.win td{background:rgba(217,179,91,.14)}
+.who-cell{display:flex;align-items:center;gap:8px}.who-cell .avatar{width:28px;height:28px}
+.f7tag{display:inline-block;margin-inline-start:6px;padding:.05em .6em;border-radius:99px;background:linear-gradient(90deg,var(--brass-hi),var(--brass));color:#2a1d05;font:800 .72rem var(--display)}
+.rules h3{margin:16px 0 4px;font-size:1.1rem;color:var(--brass-hi)}
+.rules p,.rules li{color:#d8e6df;margin:.2em 0}
+.rules ul{padding-inline-start:1.2em;margin:.3em 0}
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(217,179,91,.14)}
+.switch{position:relative;width:52px;height:30px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.4);cursor:pointer;padding:0}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:.2s}
+.switch[aria-checked=true]{background:rgba(217,179,91,.3);border-color:var(--brass)}
+.switch[aria-checked=true]::after{inset-inline-start:25px;background:var(--brass-hi)}
+
+/* مؤثرات */
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.fx-flip7{position:absolute;inset:0;display:grid;place-items:center;animation:fx7 2.6s both}
+.fx-flip7::before{content:"";position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,rgba(246,227,166,.22) 0 5deg,transparent 5deg 10deg);animation:spin 6s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
+.fx-flip7 .t{position:relative;text-align:center;font:800 clamp(3.4rem,16vw,9rem)/1 var(--display);background:linear-gradient(180deg,#fff6d4,var(--brass) 60%,var(--brass-lo));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45))}
+.fx-flip7 .t small{display:block;font-size:.2em;color:var(--brass-hi);-webkit-text-fill-color:var(--brass-hi);letter-spacing:.04em;margin-top:.3em}
+@keyframes fx7{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.06)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fx-bust{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(255,60,50,.5));animation:fxfade 1s both}
+.fx-ice{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(150,215,255,.5));animation:fxfade 1.2s both}
+.fx-word{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(2.8rem,13vw,7rem) var(--display);animation:fxword 1.3s both}
+.fx-word.bust{color:#ff6a5c;text-shadow:0 5px 0 #4a0f0a}
+.fx-word.ice{color:var(--ice);text-shadow:0 5px 0 #0d3a58}
+@keyframes fxfade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes fxword{0%{opacity:0;transform:scale(1.8) rotate(-4deg)}20%{opacity:1;transform:scale(1) rotate(-4deg)}80%{opacity:1}100%{opacity:0;transform:scale(.96) rotate(-4deg)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:45}
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:92vw}
+.toast{background:#0b3a32;border:1px solid var(--brass);padding:10px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-weight:700;transition:opacity .5s}
+.toast.err{background:#4a1a16;border-color:var(--coral)}
+.toast.out{opacity:0}
+
+/* ---------- تجاوب ---------- */
+@media (max-width:1020px){
+  .board{grid-template-columns:1fr}
+  .rail{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .home{grid-template-columns:1fr;gap:22px;min-height:0}
+  .hero-cards{display:none}
+  .lobby{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:12px 12px 30px}
+  .game{padding-bottom:164px}
+  .stage{grid-template-columns:auto 1fr;padding:12px 14px 22px;gap:12px;margin-bottom:10px}
+  .stage .pile.discard{display:none}
+  .stage .pile{--card-w:52px;width:52px;height:calc(52px*1.42)}
+  .show{min-height:calc(76px*1.42 + 44px);gap:6px}
+  .show .slot{--card-w:76px;width:76px;height:calc(76px*1.42)}
+  .caption{font-size:.95rem;min-height:2.4em}
+  .dock{padding-top:10px;background:linear-gradient(0deg,#031613 70%,rgba(3,22,19,.94));border-top:1px solid var(--line)}
+  .seat.me{--card-w:52px}
+  .rail{grid-template-columns:1fr 1fr;gap:8px}
+  .seat{padding:8px 8px 10px}
+  .seat:not(.me){--card-w:26px}
+  .pip{width:10px;height:10px}
+  .codebox .code{font-size:2.4rem}
+  .act-btn b{font-size:1.35rem}
+  .dock-in{gap:8px;grid-template-columns:1fr 1fr}
+  .dock .msg{grid-column:1/-1;order:-1;min-height:1.8em}
+  .avatars{grid-template-columns:repeat(6,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
-<div id="app" class="wrap"></div>
-<div id="layer"></div>
-<div id="flash"></div>
-<div id="toasts"></div>
-<canvas id="confetti"></canvas>
-<noscript>يلزم تفعيل JavaScript لتشغيل اللعبة.</noscript>
-
+<div id="app"></div>
+<div id="fx" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:2rem">يلزم تفعيل JavaScript لتشغيل اللعبة.</p></noscript>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script id="f7-mods" type="application/json">{"js/dom.js":"/** أدوات DOM صغيرة مشتركة بين الواجهات. */\nexport const $ = (s, r = document) => r.querySelector(s);\n\n/** إنشاء عنصر. النصوص تُضاف دائماً كـ textContent (لا HTML من المستخدمين). */\nexport function h(tag, props, ...kids) {\n  const el = document.createElement(tag);\n  for (const k in (props || {})) {\n    const v = props[k];\n    if (v == null || v === false) continue;\n    if (k === 'class') el.className = v;\n    else if (k === 'text') el.textContent = v;\n    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);\n    else if (k === 'style' && typeof v === 'object') for (const sk in v) { sk.startsWith('--') ? el.style.setProperty(sk, v[sk]) : (el.style[sk] = v[sk]); }\n    else el.setAttribute(k, v === true ? '' : v);\n  }\n  for (const kid of kids.flat(Infinity)) {\n    if (kid == null || kid === false) continue;\n    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));\n  }\n  return el;\n}\n/** يحقن SVG ثابتاً (من الكود فقط، لا من مستخدمين). */\nexport function svgEl(markup, cls) {\n  const t = document.createElement('template');\n  t.innerHTML = markup.trim();\n  const el = t.content.firstElementChild;\n  if (cls) el.setAttribute('class', cls);\n  return el;\n}\nexport function toast(msg, kind = '') {\n  const box = $('#toasts'); if (!box) return;\n  const t = h('div', { class: 'toast ' + kind, role: 'status', text: msg });\n  box.append(t);\n  setTimeout(() => t.classList.add('out'), 2600);\n  setTimeout(() => t.remove(), 3200);\n}\nexport const sleep = ms => new Promise(r => setTimeout(r, ms));\nexport function cleanName(s) { return String(s == null ? '' : s).replace(/\\s+/g, ' ').trim().slice(0, 14); }\nexport function store(key, val) {\n  try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; }\n}\nexport function unstore(key) { try { localStorage.removeItem(key); } catch (e) {} }\n","js/engine/ActionCards.js":"/**\n * ActionCards — قواعد البطاقات الخاصة: Freeze, Flip Three, Second Chance.\n * دوال مساعدة نقية؛ GameEngine ينسّق التنفيذ.\n */\nimport { isActive } from '@@js/engine/TurnManager.js@@';\n\nexport const hasSecondChance = p => p.cards.some(c => c.kind === 'action' && c.action === 'second');\n\n/** أهداف Freeze / Flip Three: أي لاعب نشط (ويشمل الساحب نفسه). */\nexport function targetOptions(players) {\n  return players.filter(isActive).map(p => p.id);\n}\n\n/** من يمكنه استلام Second Chance مُهداة: نشط، ليس الساحب، ولا يملك واحدة. */\nexport function giftOptions(players, giverId) {\n  return players.filter(p => isActive(p) && p.id !== giverId && !hasSecondChance(p)).map(p => p.id);\n}\n\n/** يسحب بطاقة Second Chance من أمام اللاعب ويعيدها (أو null). */\nexport function takeSecondChance(player) {\n  const i = player.cards.findIndex(c => c.kind === 'action' && c.action === 'second');\n  return i \u003c 0 ? null : player.cards.splice(i, 1)[0];\n}\n","js/engine/DeckManager.js":"/**\n * DeckManager — إنشاء مجموعة البطاقات (94 بطاقة) وخلطها وسحبها.\n * وحدة نقية بدون أي اعتماد على المتصفح أو الشبكة.\n */\n\n/** عدد نسخ كل رقم: 0→1، 1→1، 2→2 … 12→12 */\nexport const NUMBER_COPIES = { 0: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12 };\nexport const ADD_VALUES = [2, 4, 6, 8, 10];\nexport const ACTION_TYPES = ['freeze', 'flip3', 'second'];\nexport const ACTION_COPIES = 3;\nexport const DECK_SIZE = 94;\n\n/** يبني المجموعة الكاملة؛ لكل بطاقة معرّف مستقل حتى لو تكرر رقمها. */\nexport function buildDeck() {\n  const cards = [];\n  for (const [v, copies] of Object.entries(NUMBER_COPIES)) {\n    for (let k = 1; k \u003c= copies; k++) cards.push({ id: `n${v}-${k}`, kind: 'number', value: Number(v) });\n  }\n  for (const v of ADD_VALUES) cards.push({ id: `add${v}`, kind: 'mod', mod: 'add', value: v });\n  cards.push({ id: 'x2', kind: 'mod', mod: 'x2', value: 2 });\n  for (const t of ACTION_TYPES) {\n    for (let k = 1; k \u003c= ACTION_COPIES; k++) cards.push({ id: `${t}-${k}`, kind: 'action', action: t });\n  }\n  return cards;\n}\n\n/** يتأكد أن المجموعة 94 بطاقة بمعرّفات فريدة. */\nexport function validateDeck(cards) {\n  if (cards.length !== DECK_SIZE) throw new Error(`حجم المجموعة ${cards.length} بدلاً من ${DECK_SIZE}`);\n  if (new Set(cards.map(c => c.id)).size !== cards.length) throw new Error('معرّفات البطاقات غير فريدة');\n  return true;\n}\n\n/** مولّد أرقام عشوائية آمن (crypto) — يمكن استبداله بمولّد ثابت في الاختبارات. */\nexport function secureRng() {\n  const c = globalThis.crypto;\n  return () => {\n    const b = new Uint32Array(1);\n    c.getRandomValues(b);\n    return b[0] / 4294967296;\n  };\n}\n\n/** مولّد حتمي للاختبارات (mulberry32). */\nexport function seededRng(seed = 1) {\n  let a = seed >>> 0;\n  return () => {\n    a = (a + 0x6D2B79F5) >>> 0;\n    let t = a;\n    t = Math.imul(t ^ (t >>> 15), t | 1);\n    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\n\n/** خلط Fisher–Yates (يعيد نسخة جديدة). */\nexport function shuffle(arr, rng) {\n  const a = arr.slice();\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\n/**\n * سحب بطاقة من حالة اللعبة. إذا نفدت مجموعة السحب تُخلط بطاقات المهملات\n * لتكوين مجموعة جديدة (بطاقات اللاعبين أمامهم لا تدخل في الخلط).\n * يعيد { card, reshuffled } ؛ card=null إذا لم يبقَ ما يُسحب.\n */\nexport function drawFrom(state, rng) {\n  let reshuffled = false;\n  if (state.deck.length === 0) {\n    if (state.discard.length === 0) return { card: null, reshuffled: false };\n    state.deck = shuffle(state.discard, rng);\n    state.discard = [];\n    reshuffled = true;\n  }\n  return { card: state.deck.pop(), reshuffled };\n}\n","js/engine/GameEngine.js":"/**\n * GameEngine — محرك قواعد Flip 7. المصدر الوحيد للحقيقة.\n *\n * - وحدة نقية: لا DOM ولا شبكة، وتعمل بنفس الشكل في المتصفح وفي Node\n *   (يمكن نقلها كما هي إلى Cloud Function لاحقاً).\n * - كل حركة تمر عبر dispatch() الذي يتحقق من شرعيتها قبل أي تعديل.\n * - مجموعة السحب (deck) لا تخرج أبداً في publicState().\n */\nimport { buildDeck, validateDeck, secureRng, shuffle, drawFrom, DECK_SIZE } from '@@js/engine/DeckManager.js@@';\nimport { scoreBreakdown, distinctNumbers, hasNumber, TARGET_SCORE, FLIP7_COUNT } from '@@js/engine/ScoreManager.js@@';\nimport { nextActiveIndex, dealOrder, nextDealer, isActive } from '@@js/engine/TurnManager.js@@';\nimport { hasSecondChance, targetOptions, giftOptions, takeSecondChance } from '@@js/engine/ActionCards.js@@';\n\nexport const MIN_PLAYERS = 3;\nexport const MAX_PLAYERS = 18;\nconst HISTORY_LIMIT = 40;\n\nexport class EngineError extends Error {\n  constructor(code, message) { super(message || code); this.code = code; }\n}\nconst fail = (code, msg) => { throw new EngineError(code, msg); };\n\nexport class GameEngine {\n  /**\n   * @param {{players:{id:string,name:string,avatar?:number}[], rng?:()=>number,\n   *          targetScore?:number, minPlayers?:number}} opts\n   */\n  constructor({ players, rng = secureRng(), targetScore = TARGET_SCORE, minPlayers = MIN_PLAYERS } = {}) {\n    this.rng = rng;\n    this.minPlayers = minPlayers;\n    this.events = [];\n    this.s = {\n      v: 0, phase: 'lobby', round: 0, dealer: 0, targetScore,\n      players: (players || []).map((p, i) => ({\n        id: p.id, name: p.name, avatar: p.avatar ?? i, total: 0, cards: [], bustCard: null,\n        status: 'out', roundScore: 0, flip7: false, inRound: true\n      })),\n      deck: [], discard: [], turn: -1, mode: 'deal', dealPos: 0, dealList: [],\n      stack: [], pending: null, roundResult: null, winnerId: null, tiebreak: null,\n      evSeq: 0, history: []\n    };\n  }\n\n  /* ---------- حفظ واستعادة (للمضيف عند إعادة تحميل الصفحة) ---------- */\n  snapshot() { return JSON.parse(JSON.stringify(this.s)); }\n  static restore(snap, rng = secureRng()) {\n    const e = new GameEngine({ players: [], rng });\n    e.s = JSON.parse(JSON.stringify(snap));\n    return e;\n  }\n\n  /* ---------- أدوات داخلية ---------- */\n  get players() { return this.s.players; }\n  byId(id) { return this.s.players.find(p => p.id === id); }\n  ev(t, data = {}) {\n    const e = { n: ++this.s.evSeq, t, ...data };\n    this.events.push(e);\n    this.s.history.push(e);\n    if (this.s.history.length > HISTORY_LIMIT) this.s.history.shift();\n    return e;\n  }\n  draw() {\n    const r = drawFrom(this.s, this.rng);\n    if (r.reshuffled) this.ev('reshuffle', { count: this.s.deck.length });\n    return r.card;\n  }\n  /** عدد كل البطاقات الموجودة في اللعبة (للتحقق من عدم ضياع بطاقة). */\n  cardCount() {\n    const s = this.s;\n    let n = s.deck.length + s.discard.length;\n    for (const p of s.players) n += p.cards.length + (p.bustCard ? 1 : 0);\n    if (s.pending) n += 1;\n    for (const f of s.stack) n += f.deferred.length;\n    return n;\n  }\n\n  /* ---------- بدء اللعبة والجولات ---------- */\n  /** opts.dealer / opts.top (ids تُسحب أولاً) للاختبارات فقط. */\n  startGame(opts = {}) {\n    const s = this.s;\n    if (s.phase !== 'lobby') fail('WRONG_PHASE', 'اللعبة بدأت بالفعل');\n    if (s.players.length \u003c this.minPlayers) fail('NOT_ENOUGH_PLAYERS', `يلزم ${this.minPlayers} لاعبين على الأقل`);\n    if (s.players.length > MAX_PLAYERS) fail('TOO_MANY_PLAYERS', `الحد الأقصى ${MAX_PLAYERS} لاعباً`);\n    const all = buildDeck(); validateDeck(all);\n    let deck = shuffle(all, this.rng);\n    if (opts.top && opts.top.length) {\n      const topSet = new Set(opts.top);\n      const byId = new Map(all.map(c => [c.id, c]));\n      const rest = deck.filter(c => !topSet.has(c.id));\n      // deck.pop() يسحب من النهاية، فنضع أول بطاقة مطلوبة في آخر المصفوفة\n      deck = rest.concat(opts.top.slice().reverse().map(id => {\n        const c = byId.get(id); if (!c) fail('BAD_RIG', 'بطاقة غير معروفة ' + id); return c;\n      }));\n    }\n    s.deck = deck; s.discard = [];\n    s.dealer = opts.dealer ?? Math.floor(this.rng() * s.players.length);\n    s.round = 0;\n    this.startRound(true);\n  }\n\n  startRound(first = false) {\n    const s = this.s;\n    for (const p of s.players) {            // ما أمام اللاعبين يذهب للمهملات (ومنها Second Chance المتبقية)\n      s.discard.push(...p.cards); if (p.bustCard) s.discard.push(p.bustCard);\n      p.cards = []; p.bustCard = null; p.roundScore = 0; p.flip7 = false;\n    }\n    const tie = s.tiebreak ? new Set(s.tiebreak) : null;\n    for (const p of s.players) { p.inRound = tie ? tie.has(p.id) : true; p.status = p.inRound ? 'active' : 'out'; }\n    s.round++;\n    if (!first) s.dealer = nextDealer(s.players, s.dealer, p => p.inRound);\n    s.phase = 'playing'; s.mode = 'deal'; s.turn = -1;\n    s.dealList = dealOrder(s.players, s.dealer); s.dealPos = 0;\n    s.stack = []; s.pending = null; s.roundResult = null;\n    this.ev('roundStart', { round: s.round, dealerId: s.players[s.dealer].id, tiebreak: !!tie });\n    this.dealNext();\n  }\n\n  /** يوزّع بطاقة مكشوفة لكل لاعب بالتتابع؛ يتوقف عند أي بطاقة تحتاج قراراً أو تأثيراً. */\n  dealNext() {\n    const s = this.s;\n    while (s.phase === 'playing') {\n      if (s.dealPos >= s.dealList.length) return this.startTurns();\n      const p = s.players[s.dealList[s.dealPos++]];\n      if (!isActive(p)) continue;           // جُمّد قبل أن تصله بطاقة\n      const card = this.draw();\n      if (!card) { this.ev('deckEmpty'); return this.endRound(null); }\n      this.ev('deal', { pid: p.id, card });\n      this.processCard(p, card, null);\n      if (s.phase !== 'playing') return;\n      if (s.pending || s.stack.length) return this.run();\n    }\n  }\n  startTurns() {\n    const s = this.s;\n    s.mode = 'turn';\n    const first = nextActiveIndex(s.players, s.dealer);\n    if (first \u003c 0) return this.endRound(null);\n    s.turn = first;\n    this.ev('turn', { pid: s.players[first].id });\n  }\n\n  /* ---------- معالجة بطاقة سُحبت للاعب ---------- */\n  /** يعيد: 'ok' | 'bust' | 'flip7' | 'pending' */\n  processCard(p, card, frame) {\n    const s = this.s;\n    if (card.kind === 'number') {\n      if (hasNumber(p.cards, card.value)) {\n        if (hasSecondChance(p)) {\n          const sc = takeSecondChance(p);\n          s.discard.push(sc, card);\n          this.ev('secondUsed', { pid: p.id, card, secondChance: sc });\n          return 'ok';\n        }\n        p.status = 'busted'; p.bustCard = card;\n        this.ev('bust', { pid: p.id, card });\n        return 'bust';\n      }\n      p.cards.push(card);\n      if (distinctNumbers(p.cards).size >= FLIP7_COUNT) {\n        this.ev('flip7', { pid: p.id });\n        this.endRound(p.id);\n        return 'flip7';\n      }\n      return 'ok';\n    }\n    if (card.kind === 'mod') { p.cards.push(card); return 'ok'; }\n    // بطاقة خاصة\n    if (card.action === 'second') {\n      if (!hasSecondChance(p)) { p.cards.push(card); this.ev('secondKept', { pid: p.id, card }); return 'ok'; }\n      const opts = giftOptions(s.players, p.id);\n      if (opts.length === 0) { s.discard.push(card); this.ev('discard', { card, reason: 'noRecipient', pid: p.id }); return 'ok'; }\n      if (opts.length === 1) { this.giveSecond(p.id, card, opts[0]); return 'ok'; }\n      s.pending = { kind: 'gift', actor: p.id, card, options: opts };\n      this.ev('needTarget', { pid: p.id, kind: 'gift', card });\n      return 'pending';\n    }\n    // Freeze / Flip Three\n    if (frame && frame.t === 'flip3') {      // أثناء Flip Three: التنفيذ يؤجَّل إلى ما بعد السحبات الثلاث\n      frame.deferred.push(card);\n      this.ev('deferred', { pid: p.id, card });\n      return 'ok';\n    }\n    this.requestTarget(p, card);\n    return s.pending ? 'pending' : 'ok';\n  }\n\n  requestTarget(actor, card) {\n    const s = this.s;\n    const opts = targetOptions(s.players);\n    if (opts.length === 1) { this.applyTarget(actor.id, card, opts[0]); return; }   // لاعب نشط واحد ← يستهدف نفسه\n    s.pending = { kind: card.action, actor: actor.id, card, options: opts };\n    this.ev('needTarget', { pid: actor.id, kind: card.action, card });\n  }\n  applyTarget(actorId, card, targetId) {\n    const s = this.s, t = this.byId(targetId);\n    if (card.action === 'freeze') {\n      t.status = 'frozen';\n      s.discard.push(card);\n      this.ev('freeze', { by: actorId, target: targetId, card });\n    } else {\n      s.discard.push(card);\n      s.stack.push({ t: 'flip3', target: targetId, remaining: 3, deferred: [] });\n      this.ev('flip3', { by: actorId, target: targetId, card });\n    }\n  }\n  giveSecond(fromId, card, toId) {\n    this.byId(toId).cards.push(card);\n    this.ev('gift', { from: fromId, to: toId, card });\n  }\n\n  /** حلقة التنفيذ: تعالج Flip Three المتراكمة حتى تحتاج قراراً أو تنتهي. */\n  run() {\n    const s = this.s;\n    while (!s.pending && s.phase === 'playing') {\n      const f = s.stack[s.stack.length - 1];\n      if (!f) { this.finishAction(); return; }\n      const t = this.byId(f.target);\n      if (!isActive(t)) { s.discard.push(...f.deferred); f.deferred = []; s.stack.pop(); continue; }\n      if (f.remaining > 0) {\n        f.remaining--;\n        const card = this.draw();\n        if (!card) { this.ev('deckEmpty'); return this.endRound(null); }\n        this.ev('draw', { pid: t.id, card, via: 'flip3', step: 3 - f.remaining });\n        this.processCard(t, card, f);\n        continue;\n      }\n      if (f.deferred.length) { this.requestTarget(t, f.deferred.shift()); continue; }\n      s.stack.pop();\n    }\n  }\n  finishAction() {\n    if (this.s.mode === 'deal') this.dealNext(); else this.endTurn();\n  }\n  endTurn() {\n    const s = this.s;\n    const nxt = nextActiveIndex(s.players, s.turn);\n    if (nxt \u003c 0) return this.endRound(null);\n    s.turn = nxt;\n    this.ev('turn', { pid: s.players[nxt].id });\n  }\n\n  /* ---------- نهاية الجولة والمباراة ---------- */\n  endRound(flip7Id) {\n    const s = this.s;\n    if (s.pending) s.discard.push(s.pending.card);\n    for (const f of s.stack) s.discard.push(...f.deferred);\n    s.pending = null; s.stack = [];\n    const rows = [];\n    for (const p of s.players) {\n      if (!p.inRound) continue;\n      if (p.status === 'active') p.status = 'stayed';   // أُنهيت الجولة وهم ما زالوا نشطين: تُحتسب نقاطهم\n      const busted = p.status === 'busted', f7 = p.id === flip7Id;\n      const bd = scoreBreakdown(p.cards, { busted, flip7: f7 });\n      p.roundScore = bd.total; p.flip7 = f7; p.total += bd.total;\n      rows.push({ id: p.id, name: p.name, status: p.status, distinct: distinctNumbers(p.cards).size, ...bd, gained: bd.total, totalAfter: p.total });\n    }\n    s.phase = 'roundEnd'; s.turn = -1;\n    const reached = s.players.some(p => p.total >= s.targetScore);\n    s.tiebreak = null; s.winnerId = null;\n    if (reached) {\n      const top = Math.max(...s.players.map(p => p.total));\n      const tied = s.players.filter(p => p.total === top);\n      if (tied.length === 1) { s.phase = 'gameEnd'; s.winnerId = tied[0].id; }\n      else s.tiebreak = tied.map(p => p.id);\n    }\n    s.roundResult = { round: s.round, flip7Id: flip7Id || null, rows, gameOver: s.phase === 'gameEnd', tiebreak: s.tiebreak, winnerId: s.winnerId };\n    this.ev('roundEnd', { flip7Id: flip7Id || null });\n    if (s.phase === 'gameEnd') this.ev('gameEnd', { winnerId: s.winnerId });\n    else if (s.tiebreak) this.ev('tiebreak', { ids: s.tiebreak });\n  }\n\n  /* ---------- الحركات (كلها تتحقق قبل التنفيذ) ---------- */\n  dispatch(a) {\n    this.events = [];\n    const s = this.s;\n    try {\n      if (!a || typeof a.type !== 'string') fail('BAD_ACTION', 'حركة غير صالحة');\n      if (a.v != null && a.v !== s.v) fail('STALE', 'الحالة تغيّرت، حاول مرة ثانية');\n      switch (a.type) {\n        case 'hit': this.hit(a.pid); break;\n        case 'stay': this.stay(a.pid); break;\n        case 'target': this.target(a.pid, a.targetId); break;\n        case 'nextRound': this.nextRound(); break;\n        default: fail('BAD_ACTION', 'نوع حركة غير معروف');\n      }\n    } catch (e) {\n      if (e instanceof EngineError) return { ok: false, error: e.code, message: e.message, events: [] };\n      throw e;\n    }\n    s.v++;\n    return { ok: true, events: this.events, v: s.v };\n  }\n\n  requireTurn(pid) {\n    const s = this.s;\n    if (s.phase !== 'playing' || s.mode !== 'turn') fail('WRONG_PHASE', 'ليس وقت اللعب');\n    if (s.pending) fail('PENDING_DECISION', 'ينتظر قراراً من لاعب');\n    const p = s.players[s.turn];\n    if (!p || p.id !== pid) fail('NOT_YOUR_TURN', 'ليس دورك');\n    if (!isActive(p)) fail('NOT_ACTIVE', 'أنت خارج الجولة');\n    return p;\n  }\n  hit(pid) {\n    const s = this.s, p = this.requireTurn(pid);\n    const card = this.draw();\n    if (!card) { this.ev('deckEmpty'); return this.endRound(null); }\n    this.ev('draw', { pid, card, via: 'hit' });\n    this.processCard(p, card, null);\n    this.run();\n  }\n  stay(pid) {\n    const p = this.requireTurn(pid);\n    if (p.cards.length === 0) fail('CANNOT_STAY_EMPTY', 'لازم تسحب بطاقة أولاً');\n    p.status = 'stayed';\n    this.ev('stay', { pid, score: scoreBreakdown(p.cards).total });\n    this.endTurn();\n  }\n  target(pid, targetId) {\n    const s = this.s, pend = s.pending;\n    if (!pend) fail('NO_PENDING', 'لا يوجد قرار معلّق');\n    if (pend.actor !== pid) fail('NOT_YOUR_DECISION', 'هذا القرار ليس لك');\n    if (!pend.options.includes(targetId)) fail('BAD_TARGET', 'هدف غير مسموح');\n    s.pending = null;\n    if (pend.kind === 'gift') this.giveSecond(pid, pend.card, targetId);\n    else this.applyTarget(pid, pend.card, targetId);\n    this.run();\n  }\n  nextRound() {\n    if (this.s.phase !== 'roundEnd') fail('WRONG_PHASE', 'الجولة لم تنتهِ');\n    this.startRound();\n  }\n\n  /** لعب تلقائي للاعب منقطع (يستدعيه المضيف بعد مهلة). */\n  autoAct(pid) {\n    const s = this.s;\n    if (s.pending && s.pending.actor === pid) {\n      const o = s.pending.options, others = o.filter(id => id !== pid);\n      const pick = s.pending.kind === 'freeze' ? (o.includes(pid) ? pid : o[0]) : (others[0] ?? o[0]);\n      return this.dispatch({ type: 'target', pid, targetId: pick });\n    }\n    const p = s.players[s.turn];\n    if (s.phase === 'playing' && !s.pending && p && p.id === pid) {\n      return this.dispatch({ type: p.cards.length ? 'stay' : 'hit', pid });\n    }\n    return { ok: false, error: 'NOTHING_TO_DO', events: [] };\n  }\n\n  /* ---------- الحالة العامة (بدون مجموعة السحب) ---------- */\n  publicState() {\n    const s = this.s;\n    return {\n      v: s.v, phase: s.phase, round: s.round, targetScore: s.targetScore,\n      dealerId: s.players[s.dealer] ? s.players[s.dealer].id : null,\n      turnId: s.phase === 'playing' && s.mode === 'turn' && s.players[s.turn] ? s.players[s.turn].id : null,\n      deckCount: s.deck.length, discardCount: s.discard.length,\n      players: s.players.map(p => ({\n        id: p.id, name: p.name, avatar: p.avatar, total: p.total, status: p.status, inRound: p.inRound,\n        cards: p.cards, bustCard: p.bustCard, flip7: p.flip7,\n        live: p.status === 'busted' ? 0 : scoreBreakdown(p.cards).total,\n        distinct: distinctNumbers(p.cards).size, roundScore: p.roundScore\n      })),\n      pending: s.pending ? { kind: s.pending.kind, actor: s.pending.actor, card: s.pending.card, options: s.pending.options } : null,\n      stackTop: s.stack.length ? { target: s.stack[s.stack.length - 1].target, remaining: s.stack[s.stack.length - 1].remaining } : null,\n      roundResult: s.roundResult, winnerId: s.winnerId, tiebreak: s.tiebreak,\n      evSeq: s.evSeq, events: this.events, history: s.history\n    };\n  }\n}\n\nexport { DECK_SIZE };\n","js/engine/ScoreManager.js":"/**\n * ScoreManager — حساب النقاط. المصدر الوحيد للحقيقة؛ الواجهة لا تحسب شيئاً.\n * الترتيب: مجموع الأرقام ← مضاعفة X2 ← بطاقات الإضافة ← مكافأة Flip 7.\n */\nexport const TARGET_SCORE = 200;\nexport const FLIP7_BONUS = 15;\nexport const FLIP7_COUNT = 7;\n\nexport const numberCards = cards => cards.filter(c => c.kind === 'number');\nexport const distinctNumbers = cards => new Set(numberCards(cards).map(c => c.value));\nexport const hasNumber = (cards, v) => cards.some(c => c.kind === 'number' && c.value === v);\n\n/** تفصيل نقاط لاعب في الجولة. busted → صفر. */\nexport function scoreBreakdown(cards, { busted = false, flip7 = false } = {}) {\n  if (busted) return { numbers: 0, doubled: false, adds: 0, bonus: 0, total: 0 };\n  const numbers = numberCards(cards).reduce((s, c) => s + c.value, 0);\n  const doubled = cards.some(c => c.kind === 'mod' && c.mod === 'x2');\n  const adds = cards.filter(c => c.kind === 'mod' && c.mod === 'add').reduce((s, c) => s + c.value, 0);\n  const bonus = flip7 ? FLIP7_BONUS : 0;\n  const total = (doubled ? numbers * 2 : numbers) + adds + bonus;\n  return { numbers, doubled, adds, bonus, total };\n}\n\nexport const roundScore = (cards, opts) => scoreBreakdown(cards, opts).total;\n","js/engine/TurnManager.js":"/**\n * TurnManager — إدارة ترتيب الجلوس والأدوار.\n * اللاعبون مصفوفة بترتيب الجلوس؛ الدور يمشي بالتسلسل ويتخطى غير النشطين.\n */\nexport const isActive = p => p.status === 'active';\n\n/** أول لاعب نشط بعد الفهرس from (دائرياً). يعيد -1 إن لم يوجد. */\nexport function nextActiveIndex(players, from) {\n  const n = players.length;\n  for (let k = 1; k \u003c= n; k++) {\n    const i = (from + k) % n;\n    if (isActive(players[i])) return i;\n  }\n  return -1;\n}\n\n/** ترتيب التوزيع: يبدأ باللاعب بعد الموزع وينتهي بالموزع نفسه (المشاركون فقط). */\nexport function dealOrder(players, dealer) {\n  const n = players.length, out = [];\n  for (let k = 1; k \u003c= n; k++) {\n    const i = (dealer + k) % n;\n    if (players[i].inRound) out.push(i);\n  }\n  return out;\n}\n\n/** الموزع التالي بين المشاركين في الجولة القادمة. */\nexport function nextDealer(players, dealer, eligible) {\n  const n = players.length;\n  for (let k = 1; k \u003c= n; k++) {\n    const i = (dealer + k) % n;\n    if (eligible(players[i])) return i;\n  }\n  return dealer;\n}\n","js/firebase-config.js":"/** إعدادات مشروعك في Firebase (مفاتيح الويب علنية بطبيعتها؛ الحماية تأتي من القواعد). */\nexport const firebaseConfig = {\n  apiKey: \"AIzaSyCUShbu2RqML7-4DICZf8XyM9B4hzbpdOQ\",\n  authDomain: \"ploska-ae755.firebaseapp.com\",\n  databaseURL: \"https://ploska-ae755-default-rtdb.firebaseio.com\",\n  projectId: \"ploska-ae755\",\n  storageBucket: \"ploska-ae755.firebasestorage.app\",\n  messagingSenderId: \"115680839911\",\n  appId: \"1:115680839911:web:1220fea64c03c3a9137a42\",\n  measurementId: \"G-H2ESYN5ZTE\"\n};\n","js/main.js":"/** main — يربط الشاشات بنظام الغرف. لا قواعد لعب هنا. */\nimport { $, h, toast, store, unstore, cleanName } from '@@js/dom.js@@';\nimport { RoomManager, normalizeCode } from '@@js/net/RoomManager.js@@';\nimport { ClientSession } from '@@js/net/MultiplayerManager.js@@';\nimport { renderHome, renderLobby } from '@@js/ui/LobbyUI.js@@';\nimport { GameUI } from '@@js/ui/GameUI.js@@';\nimport { closeAllModals } from '@@js/ui/Modal.js@@';\nimport { firebaseConfig } from '@@js/firebase-config.js@@';\nimport { MIN_PLAYERS } from '@@js/engine/GameEngine.js@@';\n\nconst app = $('#app');\nlet rm = null, uid = null, session = null, gameUI = null, lastRejectN = -1;\n\nasync function ensureNet() {\n  if (rm) return;\n  if (typeof firebase === 'undefined') throw new Error('تعذّر تحميل Firebase. تأكد من الإنترنت وافتح اللعبة من رابط الموقع.');\n  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);\n  const r = new RoomManager(firebase);\n  uid = await r.signIn();\n  rm = r;\n}\nconst profile = () => store('f7_profile') || { name: '', avatar: 0 };\n\nfunction showHome(error) {\n  const prefill = normalizeCode(new URLSearchParams(location.search).get('room'));\n  const ui = renderHome(app, {\n    profile: profile(), prefillCode: prefill, error,\n    onCreate: async ({ name, avatar }) => {\n      store('f7_profile', { name, avatar });\n      await ensureNet();\n      const code = await rm.createRoom(uid, name, avatar);\n      try { await enter(code); }\n      catch (e) { await rm.ref(code).remove().catch(() => {}); throw e; }   // لا نترك غرفة يتيمة\n    },\n    onJoin: async ({ name, avatar, code }) => {\n      store('f7_profile', { name, avatar });\n      await ensureNet();\n      await rm.joinRoom(code, uid, name, avatar);\n      await enter(code);\n    }\n  });\n  ui.focus();\n}\n\nasync function enter(code) {\n  const s = new ClientSession(rm, code, uid, {\n    onChange: render,\n    onClosed: () => { toast('أُغلقت الغرفة', 'err'); teardown(); showHome(); },\n    onKicked: () => { toast('أُخرجت من الغرفة', 'err'); teardown(); showHome(); }\n  });\n  session = s;\n  try { await s.start(); } catch (e) { session = null; s.stop(); throw e; }\n  store('f7_session', { code });\n  history.replaceState(null, '', '?room=' + code);\n  render();\n}\n\nfunction teardown() {\n  closeAllModals();\n  if (session) { session.stop(); session = null; }\n  if (gameUI) { gameUI.destroy(); gameUI = null; }\n  unstore('f7_session');\n  history.replaceState(null, '', location.pathname);\n}\n\nasync function leave() {\n  if (!session) return;\n  const s = session, inLobby = !s.meta || s.meta.status === 'lobby';\n  if (!inLobby && !confirm('تبي تغادر اللعبة؟ تقدر ترجع لها بنفس الرمز.')) return;\n  if (inLobby && s.isHost && s.playersList().length > 1 && !confirm('إن غادرت وأنت صاحب الغرفة فستُغلق الغرفة على الجميع. متابعة؟')) return;\n  const code = s.code, host = s.isHost;\n  teardown();\n  try { await rm.leave(code, uid, { isHost: host, inLobby }); } catch (e) { /* لا يهم */ }\n  showHome();\n}\n\nfunction render() {\n  if (!session || !session.meta) return;\n  const s = session, m = s.meta, players = s.playersList();\n  if (m.status === 'lobby') {\n    if (gameUI) { gameUI.destroy(); gameUI = null; }\n    renderLobby(app, {\n      code: s.code, players, hostId: m.hostId, uid, isHost: s.isHost, minPlayers: MIN_PLAYERS, onLeave: leave,\n      onKick: id => rm.kick(s.code, id),\n      onStart: async () => { try { await s.host.startGame(); } catch (e) { toast(e.message || 'تعذّر بدء اللعبة', 'err'); render(); } }\n    });\n    return;\n  }\n  if (!s.pub) { app.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'muted', id: 'loading', text: 'جارٍ تحميل اللعبة…' }))); return; }\n  if (!gameUI) {\n    app.replaceChildren();\n    gameUI = new GameUI(app, {\n      uid, isHost: s.isHost, code: s.code,\n      send: (type, target) => s.sendAction(type, target),\n      busy: () => s.busy,\n      backToLobby: () => s.host.backToLobby(),\n      skip: pid => s.host.skip(pid),\n      leave\n    });\n  }\n  const pl = s.players;\n  gameUI.update(s.pub, { hostId: m.hostId, hostOnline: !pl[m.hostId] || pl[m.hostId].connected !== false, online: id => !pl[id] || pl[id].connected !== false });\n  if (s.reject && s.reject.n !== lastRejectN) { lastRejectN = s.reject.n; toast(s.reject.msg || 'حركة غير مسموحة', 'err'); }\n}\n\n/* ---------- الإقلاع: العودة تلقائياً لغرفتك بعد إعادة تحميل الصفحة ---------- */\n(async function boot() {\n  showHome();\n  const saved = store('f7_session');\n  if (!saved || !saved.code || typeof firebase === 'undefined') return;\n  try {\n    await ensureNet();\n    const mine = await rm.ref(saved.code, 'players/' + uid).once('value');\n    if (mine.exists()) { await rm.ref(saved.code, 'players/' + uid + '/connected').set(true); await enter(saved.code); }\n    else unstore('f7_session');\n  } catch (e) { unstore('f7_session'); }\n})();\n","js/net/MultiplayerManager.js":"/**\n * MultiplayerManager — مزامنة اللاعبين.\n *\n *  ClientSession : كل لاعب (ومنهم المضيف) — يستمع للحالة العامة ويرسل حركاته.\n *  HostSession   : المضيف يشغّل GameEngine (الحَكَم الوحيد). يستقبل الحركات واحدة تلو الأخرى،\n *                  يتحقق منها، وينشر الحالة العامة فقط. مجموعة السحب تبقى عنده ولا تُرسل لأحد.\n */\nimport { GameEngine } from '@@js/engine/GameEngine.js@@';\nimport { store, unstore } from '@@js/dom.js@@';\n\nconst AFK_MS = 25000;               // مهلة اللاعب المنقطع قبل اللعب التلقائي عنه\n\nexport class HostSession {\n  constructor(rm, code, uid, session) {\n    this.rm = rm; this.code = code; this.uid = uid; this.session = session;\n    this.engine = null; this.pubN = 0; this.queue = Promise.resolve(); this.offlineSince = {}; this.reject = null;\n    this.offs = [];\n  }\n  get snapKey() { return 'f7snap_' + this.code; }\n\n  async init() {\n    const pub = (await this.rm.ref(this.code, 'pub').once('value')).val();\n    this.pubN = pub && pub.n ? pub.n : 0;\n    await this.rm.ref(this.code, 'actions').remove();           // حركات قديمة قبل إعادة التحميل\n    if (this.session.meta && this.session.meta.status === 'playing') {\n      const snap = store(this.snapKey);\n      if (snap) { this.engine = GameEngine.restore(snap); await this.publish([]); }\n      else { await this.rm.ref(this.code).update({ pub: null, 'meta/status': 'lobby' }); }\n    }\n    const ref = this.rm.ref(this.code, 'actions');\n    const cb = s => { const a = s.val(); const key = s.key; this.queue = this.queue.then(() => this.consume(key, a)).catch(() => {}); };\n    ref.on('child_added', cb); this.offs.push(() => ref.off('child_added', cb));\n    this.timer = setInterval(() => this.tick(), 2000);\n  }\n  stop() { this.offs.forEach(f => f()); this.offs = []; clearInterval(this.timer); }\n\n  async consume(key, a) {\n    await this.rm.ref(this.code, 'actions/' + key).remove();\n    if (!a || typeof a !== 'object' || typeof a.type !== 'string' || a.type.startsWith('__')) return;   // الأنواع الداخلية لا تُقبل من الشبكة\n    await this.process({ type: String(a.type || ''), pid: String(a.pid || ''), targetId: a.targetId == null ? undefined : String(a.targetId), v: a.v });\n  }\n\n  /** نقطة الدخول الوحيدة لكل الحركات (حركات المضيف نفسه تمر منها أيضاً). */\n  enqueue(a) {\n    const p = this.queue.then(() => this.process(a)).catch(() => ({ ok: false, error: 'INTERNAL' }));\n    this.queue = p;\n    return p;\n  }\n\n  async process(a) {\n    if (!this.engine) return { ok: false, error: 'NO_GAME' };\n    let res;\n    if (a.type === '__auto') res = this.engine.autoAct(a.pid);          // داخلي فقط (من واجهة المضيف)\n    else if (a.type === 'nextRound' && a.pid !== this.uid) res = { ok: false, error: 'NOT_HOST', message: 'المضيف فقط يبدأ الجولة التالية' };\n    else if (typeof a.v !== 'number') res = { ok: false, error: 'BAD_ACTION', message: 'حركة غير صالحة' };\n    else res = this.engine.dispatch(a);\n    this.reject = res.ok ? null : { pid: a.pid, code: res.error, msg: res.message || res.error, n: this.pubN + 1 };\n    if (res.ok) store(this.snapKey, this.engine.snapshot());\n    await this.publish(res.ok ? res.events : []);\n    return res;\n  }\n\n  async startGame() {\n    const list = this.session.playersList();\n    if (list.length \u003c 3) throw new Error('يلزم 3 لاعبين على الأقل');\n    this.engine = new GameEngine({ players: list.map(p => ({ id: p.id, name: p.name, avatar: p.avatar })) });\n    this.engine.startGame();\n    store(this.snapKey, this.engine.snapshot());\n    await this.rm.ref(this.code, 'meta/status').set('playing');\n    await this.publish(this.engine.events);\n  }\n  async backToLobby() {\n    this.engine = null; unstore(this.snapKey);\n    await this.rm.ref(this.code).update({ pub: null, actions: null, 'meta/status': 'lobby' });\n  }\n\n  async publish(events) {\n    const state = this.engine.publicState();\n    state.events = events;\n    const payload = { n: ++this.pubN, v: state.v, json: JSON.stringify({ state, reject: this.reject }) };\n    await this.rm.ref(this.code, 'pub').set(payload);\n  }\n\n  /** لعب تلقائي عن لاعب منقطع، أو بطلب من المضيف (تخطّي). */\n  async skip(pid) {\n    return this.enqueue({ type: '__auto', pid });\n  }\n  tick() {\n    const e = this.engine; if (!e || e.s.phase !== 'playing') return;\n    const actor = e.s.pending ? e.s.pending.actor : (e.s.mode === 'turn' && e.s.players[e.s.turn] ? e.s.players[e.s.turn].id : null);\n    if (!actor || actor === this.uid) return;\n    const pr = this.session.players[actor];\n    if (pr && pr.connected === false) {\n      this.offlineSince[actor] = this.offlineSince[actor] || Date.now();\n      if (Date.now() - this.offlineSince[actor] >= AFK_MS) { this.offlineSince[actor] = 0; this.forceAuto(actor); }\n    } else this.offlineSince[actor] = 0;\n  }\n  forceAuto(pid) {\n    this.queue = this.queue.then(async () => {\n      if (!this.engine) return;\n      const res = this.engine.autoAct(pid);\n      this.reject = null;\n      if (res.ok) { store(this.snapKey, this.engine.snapshot()); await this.publish(res.events); }\n    }).catch(() => {});\n    return this.queue;\n  }\n}\n\nexport class ClientSession {\n  /** cb: { onChange(), onClosed(), onKicked() } */\n  constructor(rm, code, uid, cb) {\n    this.rm = rm; this.code = code; this.uid = uid; this.cb = cb;\n    this.meta = null; this.players = {}; this.pubN = -1; this.pub = null; this.reject = null; this.busy = false;\n    this.host = null; this.offs = []; this.joined = false;\n  }\n  get isHost() { return !!(this.meta && this.meta.hostId === this.uid); }\n  get state() { return this.pub; }\n  playersList() {\n    return Object.keys(this.players).map(id => ({ id, ...this.players[id] }))\n      .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0) || (a.id \u003c b.id ? -1 : 1));\n  }\n\n  async start() {\n    const on = (ref, fn) => { ref.on('value', fn); this.offs.push(() => ref.off('value', fn)); };\n    let firstMeta = true;\n    await new Promise((resolve, reject) => {\n      on(this.rm.ref(this.code, 'meta'), async s => {\n        this.meta = s.val();\n        if (!this.meta) { if (!firstMeta) this.cb.onClosed(); resolve(); return; }\n        if (firstMeta) {\n          firstMeta = false;\n          try {\n            if (this.isHost && !this.host) {\n              this.host = new HostSession(this.rm, this.code, this.uid, this);\n              await this.host.init();\n            }\n          } catch (e) { reject(e); return; }\n          resolve();\n        }\n        this.cb.onChange();\n      });\n    });\n    on(this.rm.ref(this.code, 'players'), s => {\n      this.players = s.val() || {};\n      if (this.joined && !this.players[this.uid]) { this.cb.onKicked(); return; }\n      if (this.players[this.uid]) this.joined = true;\n      this.cb.onChange();\n    });\n    on(this.rm.ref(this.code, 'pub'), s => {\n      const v = s.val();\n      if (!v) { this.pub = null; this.pubN = -1; this.busy = false; this.cb.onChange(); return; }\n      try {\n        const data = JSON.parse(v.json);\n        const fresh = v.n !== this.pubN; this.pubN = v.n; this.pub = data.state; this.busy = false;\n        if (fresh && data.reject && data.reject.pid === this.uid && data.reject.n === v.n) this.reject = data.reject; else this.reject = null;\n      } catch (e) { return; }\n      this.cb.onChange();\n    });\n    this.offs.push(this.rm.attachPresence(this.code, this.uid));\n  }\n\n  async sendAction(type, targetId) {\n    if (this.busy) return false;\n    const v = this.pub ? this.pub.v : undefined;\n    this.busy = true;\n    setTimeout(() => { if (this.busy) { this.busy = false; this.cb.onChange(); } }, 6000);\n    if (this.host) {\n      const res = await this.host.enqueue({ type, pid: this.uid, targetId, v });\n      this.busy = false;\n      if (res && !res.ok) { this.reject = { pid: this.uid, code: res.error, msg: res.message || res.error, n: this.pubN }; this.cb.onChange(); }\n      return !!(res && res.ok);\n    }\n    await this.rm.ref(this.code, 'actions').push({ pid: this.uid, type, targetId: targetId || null, v: v == null ? -1 : v, t: this.rm.TS });\n    return true;\n  }\n\n  stop() {\n    this.offs.forEach(f => { try { f(); } catch (e) {} }); this.offs = [];\n    if (this.host) this.host.stop();\n  }\n}\n","js/net/RoomManager.js":"/**\n * RoomManager — إنشاء الغرف والانضمام إليها وحضور اللاعبين (Realtime Database).\n * هيكل البيانات:  f7/{code}/ meta | players/{uid} | pub | actions/{id}\n */\nexport const ROOT = 'f7';\nexport const MAX_ROOM_PLAYERS = 18;\nconst CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';\n\nexport const normalizeCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);\n\nexport class RoomManager {\n  constructor(fb) {\n    this.fb = fb; this.db = fb.database(); this.TS = fb.database.ServerValue.TIMESTAMP;\n  }\n  ref(code, path = '') { return this.db.ref(`${ROOT}/${code}${path ? '/' + path : ''}`); }\n\n  /** تسجيل دخول مجهول (أبسط طريقة): الهوية تبقى ثابتة في نفس المتصفح فيعود اللاعب لغرفته. */\n  async signIn() {\n    const auth = this.fb.auth();\n    const existing = await new Promise(res => { const off = auth.onAuthStateChanged(u => { off(); res(u); }); });\n    if (existing) return existing.uid;\n    try {\n      const cred = await auth.signInAnonymously();\n      return cred.user.uid;\n    } catch (e) {\n      if (e && /operation-not-allowed|admin-restricted/.test(e.code || '')) {\n        throw new Error('فعّل الدخول المجهول: Firebase ← Authentication ← Sign-in method ← Anonymous');\n      }\n      throw e;\n    }\n  }\n\n  /** لا يُعتبر النجاح إلا بعد إنشاء الغرفة فعلياً في قاعدة البيانات والتحقق منها. */\n  async createRoom(uid, name, avatar) {\n    for (let i = 0; i \u003c 8; i++) {\n      let code = ''; const b = new Uint8Array(5); crypto.getRandomValues(b);\n      for (const x of b) code += CODE_CHARS[x % CODE_CHARS.length];\n      const res = await this.ref(code, 'meta').transaction(cur => cur ? undefined : { hostId: uid, status: 'lobby', maxPlayers: MAX_ROOM_PLAYERS, createdAt: Date.now() });\n      if (!res.committed) continue;\n      await this.ref(code, 'players/' + uid).set({ name, avatar, joinedAt: this.TS, connected: true });\n      const check = await this.ref(code, 'meta').once('value');\n      if (!check.exists() || check.val().hostId !== uid) throw new Error('تعذّر إنشاء الغرفة في قاعدة البيانات');\n      return code;\n    }\n    throw new Error('تعذّر إنشاء غرفة بعد عدة محاولات');\n  }\n\n  async joinRoom(code, uid, name, avatar) {\n    const m = await this.ref(code, 'meta').once('value');\n    if (!m.exists()) throw new Error('ما لقيت غرفة بهذا الرمز');\n    const meta = m.val();\n    const ps = (await this.ref(code, 'players').once('value')).val() || {};\n    if (ps[uid]) { await this.ref(code, 'players/' + uid + '/connected').set(true); return { meta, rejoined: true }; }\n    if (meta.status !== 'lobby') throw new Error('اللعبة بدأت في هذه الغرفة، ما تقدر تنضم الحين');\n    if (Object.keys(ps).length >= MAX_ROOM_PLAYERS) throw new Error(`الغرفة ممتلئة (${MAX_ROOM_PLAYERS} لاعباً)`);\n    await this.ref(code, 'players/' + uid).set({ name, avatar, joinedAt: this.TS, connected: true });\n    return { meta, rejoined: false };\n  }\n\n  /** حالة الاتصال: connected=true ما دام المتصفح متصلاً، وتصبح false تلقائياً عند الانقطاع. */\n  attachPresence(code, uid) {\n    const conRef = this.db.ref('.info/connected'), me = this.ref(code, 'players/' + uid + '/connected');\n    const cb = s => { if (s.val() === true) me.onDisconnect().set(false).then(() => me.set(true)); };\n    conRef.on('value', cb);\n    return () => conRef.off('value', cb);\n  }\n\n  async leave(code, uid, { isHost, inLobby }) {\n    if (inLobby) {\n      if (isHost) await this.ref(code).remove(); else await this.ref(code, 'players/' + uid).remove();\n    } else {\n      await this.ref(code, 'players/' + uid + '/connected').set(false);\n    }\n  }\n  kick(code, uid) { return this.ref(code, 'players/' + uid).remove(); }\n}\n","js/ui/CardView.js":"/**\n * CardView — رسم البطاقات والصور الرمزية. هوية بصرية أصلية بالكامل (SVG/CSS):\n * بطاقات الأرقام عاجية بلون خاص لكل رقم، وبطاقات الإضافة نحاسية، والخاصة برسومات هندسية.\n */\nimport { h, svgEl } from '@@js/dom.js@@';\n\n/** لون كل رقم (0..12): تدرّج مدروس من الحجري البارد إلى الزمردي. */\nexport const NUM_COLORS = ['#8f8e9b', '#2fb0be', '#3b8fe3', '#5d6cf0', '#9560dc', '#c85ad2', '#e8528f', '#f4655a', '#f5913a', '#efb52f', '#a8c22f', '#4fbd69', '#25ac90'];\n\nconst SNOW = `\u003csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${\n  [0, 60, 120, 180, 240, 300].map(a => `\u003cg transform=\"rotate(${a} 50 50)\">\u003cpath d=\"M50 12V50M50 26l-9-9M50 26l9-9M50 38l-13-12M50 38l13-12\"/>\u003c/g>`).join('')}\u003c/g>\u003ccircle cx=\"50\" cy=\"50\" r=\"5\" fill=\"currentColor\"/>\u003c/svg>`;\nconst FLIP3 = `\u003csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\">\n  \u003crect x=\"26\" y=\"20\" width=\"36\" height=\"52\" rx=\"6\" transform=\"rotate(-16 44 46)\" opacity=\".45\"/>\n  \u003crect x=\"30\" y=\"18\" width=\"36\" height=\"52\" rx=\"6\" transform=\"rotate(0 48 44)\" opacity=\".7\"/>\n  \u003crect x=\"38\" y=\"22\" width=\"36\" height=\"52\" rx=\"6\" transform=\"rotate(16 56 48)\"/>\u003c/g>\n  \u003ctext x=\"56\" y=\"62\" font-size=\"34\" font-weight=\"800\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Reem Kufi, Georgia, serif\">3\u003c/text>\u003c/svg>`;\nconst SECOND = `\u003csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\u003cpath d=\"M50 8 82 20v26c0 21-14 36-32 46C32 82 18 67 18 46V20z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/>\n  \u003cpath d=\"M50 66S34 56 34 45a9 9 0 0 1 16-5 9 9 0 0 1 16 5c0 11-16 21-16 21z\" fill=\"currentColor\"/>\u003c/svg>`;\n\nexport const ACTION_META = {\n  freeze: { ar: 'تجميد', en: 'Freeze', icon: SNOW, hint: 'أوقف لاعباً وثبّت نقاطه' },\n  flip3: { ar: 'اسحب ثلاثاً', en: 'Flip Three', icon: FLIP3, hint: 'لاعب يسحب ثلاث بطاقات' },\n  second: { ar: 'فرصة ثانية', en: 'Second Chance', icon: SECOND, hint: 'تنجّيك من رقم مكرر مرة' }\n};\n\nexport function cardName(c) {\n  if (!c) return '';\n  if (c.kind === 'number') return String(c.value);\n  if (c.kind === 'mod') return c.mod === 'x2' ? '×2' : '+' + c.value;\n  return ACTION_META[c.action].ar;\n}\n\n/** عنصر بطاقة. opts: { back, small } */\nexport function cardEl(card, opts = {}) {\n  if (opts.back || !card) return h('div', { class: 'card back', 'aria-label': 'بطاقة مقلوبة' }, h('span', { class: 'emblem', text: '7' }));\n  const root = h('div', { class: 'card', 'data-cid': card.id });\n  if (card.kind === 'number') {\n    const v = card.value;\n    root.classList.add('num'); if (v === 7) root.classList.add('seven'); if (v >= 10) root.classList.add('two');\n    root.style.setProperty('--c', NUM_COLORS[v]);\n    root.setAttribute('aria-label', 'رقم ' + v);\n    root.append(h('span', { class: 'idx tl', text: v }), h('span', { class: 'burst' }), h('b', { class: 'big', text: v }), h('span', { class: 'idx br', text: v }));\n  } else if (card.kind === 'mod') {\n    const x2 = card.mod === 'x2';\n    root.classList.add('mod', x2 ? 'x2' : 'add');\n    root.setAttribute('aria-label', x2 ? 'مضاعف ×2' : 'إضافة ' + card.value);\n    root.append(h('span', { class: 'idx tl', text: x2 ? '×2' : '+' + card.value }), h('span', { class: 'foil' }),\n      h('b', { class: 'big', text: x2 ? '×2' : '+' + card.value }), h('small', { class: 'cap', text: x2 ? 'ضعف الأرقام' : 'نقاط إضافية' }));\n  } else {\n    const m = ACTION_META[card.action];\n    root.classList.add('act', card.action);\n    root.setAttribute('aria-label', m.ar);\n    const art = svgEl(m.icon, 'art');\n    root.append(h('span', { class: 'idx tl', text: m.en.split(' ').map(w => w[0]).join('') }), art, h('b', { class: 'name', text: m.ar }), h('small', { class: 'cap', text: m.en }));\n  }\n  return root;\n}\n\n/* ---------- الصور الرمزية: 12 شكلاً هندسياً بتدرجات مختلفة ---------- */\nconst GLYPHS = [\n  'M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4z',\n  'M12 2l9 10-9 10L3 12z',\n  'M13 2L5 14h6l-1 8 9-12h-6z',\n  'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z',\n  'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z',\n  'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 .5 1.5 1.5 2 2 2 0-3 0-5 1-8z',\n  'M20 4C10 4 4 9 4 16c0 2 .5 3 1 4 1-4 4-7 9-9-4 3-6 6-7 10 8 1 13-6 13-17z',\n  'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',\n  'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z',\n  'M12 2c4 4 8 6.5 8 10.5A4.5 4.5 0 0 1 12.8 16c.2 2 .8 3.5 2.2 5H9c1.4-1.5 2-3 2.2-5A4.5 4.5 0 0 1 4 12.5C4 8.5 8 6 12 2z',\n  'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4l2 3.5 4 .6-3 2.8.8 4.1L12 16l-3.8 2 .8-4.1-3-2.8 4-.6z',\n  'M3 9l9-6 9 6v2H3zm2 4h3v6H5zm5 0h4v6h-4zm6 0h3v6h-3zM3 20h18v2H3z'\n];\nconst AV_BG = [['#f0c75e', '#b9822a'], ['#59d0c8', '#1f7f88'], ['#ff8a6b', '#c0443a'], ['#a790ff', '#5a47c4'], ['#7fe08a', '#2f8a4c'], ['#ff7eb3', '#b8397a'],\n  ['#6fb6ff', '#2c63b8'], ['#ffb86b', '#b8641f'], ['#c3d65a', '#6c8a1c'], ['#8aa0b4', '#43566a'], ['#f1a1ff', '#8a3fa8'], ['#63e2ff', '#1b7fa6']];\nexport const AVATAR_COUNT = GLYPHS.length;\n\nexport function avatarEl(index, px = 40) {\n  const i = ((index % AVATAR_COUNT) + AVATAR_COUNT) % AVATAR_COUNT, [c1, c2] = AV_BG[i];\n  const gid = 'avg' + i;\n  const el = svgEl(`\u003csvg viewBox=\"0 0 48 48\" width=\"${px}\" height=\"${px}\" aria-hidden=\"true\">\u003cdefs>\u003clinearGradient id=\"${gid}\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\u003cstop offset=\"0\" stop-color=\"${c1}\"/>\u003cstop offset=\"1\" stop-color=\"${c2}\"/>\u003c/linearGradient>\u003c/defs>\n    \u003ccircle cx=\"24\" cy=\"24\" r=\"22.5\" fill=\"url(#${gid})\" stroke=\"#f3dc9a\" stroke-opacity=\".8\" stroke-width=\"1.5\"/>\n    \u003cg transform=\"translate(11 11) scale(1.08)\" fill=\"#fff8e6\" fill-opacity=\".95\">\u003cpath d=\"${GLYPHS[i]}\"/>\u003c/g>\u003c/svg>`, 'avatar');\n  return el;\n}\n\n/** شعار اللعبة (أصلي): سبعة مزخرفة داخل معيّن نحاسي. */\nexport function logoEl() {\n  return svgEl(`\u003csvg viewBox=\"0 0 120 120\" aria-hidden=\"true\">\u003cdefs>\u003clinearGradient id=\"lg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\u003cstop offset=\"0\" stop-color=\"#f6e4a8\"/>\u003cstop offset=\".55\" stop-color=\"#d9b35b\"/>\u003cstop offset=\"1\" stop-color=\"#a47a28\"/>\u003c/linearGradient>\u003c/defs>\n    \u003cpath d=\"M60 6 114 60 60 114 6 60z\" fill=\"none\" stroke=\"url(#lg)\" stroke-width=\"3\"/>\n    \u003cpath d=\"M60 16 104 60 60 104 16 60z\" fill=\"#062622\" stroke=\"url(#lg)\" stroke-width=\"1.2\"/>\n    \u003cpath d=\"M38 40h44L58 90\" fill=\"none\" stroke=\"url(#lg)\" stroke-width=\"11\" stroke-linejoin=\"miter\" stroke-linecap=\"butt\"/>\n    \u003ccircle cx=\"60\" cy=\"60\" r=\"3\" fill=\"#062622\"/>\u003c/svg>`, 'logo');\n}\n","js/ui/Effects.js":"/** مؤثرات بصرية: قصاصات، وميض الخسارة/التجميد، شاشة Flip 7. */\nimport { h, $ } from '@@js/dom.js@@';\n\nexport function confetti(ms = 3600) {\n  const cv = $('#confetti'); if (!cv) return;\n  const ctx = cv.getContext('2d');\n  cv.width = innerWidth; cv.height = innerHeight;\n  const cols = ['#f6e3a6', '#d9b35b', '#6fe0b0', '#ff7a6b', '#a6e0ff', '#f7f0df'];\n  const ps = Array.from({ length: 150 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .6, vx: (Math.random() - .5) * 3.4, vy: 2.2 + Math.random() * 4.4, s: 6 + Math.random() * 8, c: cols[Math.floor(Math.random() * cols.length)], r: Math.random() * 6, vr: (Math.random() - .5) * .3 }));\n  const t0 = performance.now();\n  (function f(t) {\n    ctx.clearRect(0, 0, cv.width, cv.height);\n    ps.forEach(q => { q.x += q.vx; q.y += q.vy; q.r += q.vr; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.fillStyle = q.c; ctx.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .55); ctx.restore(); });\n    if (t - t0 \u003c ms) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height);\n  })(t0);\n}\n\nfunction layer(node, life) {\n  const box = $('#fx'); if (!box) return;\n  box.append(node); setTimeout(() => node.remove(), life);\n}\nexport function fxBust(word = 'BUST') { layer(h('div', { class: 'fx-bust' }), 1100); layer(h('div', { class: 'fx-word bust', text: word }), 1400); }\nexport function fxFreeze() { layer(h('div', { class: 'fx-ice' }), 1300); layer(h('div', { class: 'fx-word ice', text: 'FREEZE' }), 1400); }\nexport function fxFlip7(name) {\n  layer(h('div', { class: 'fx-flip7' }, h('div', { class: 't' }, 'FLIP 7', h('small', { text: name }))), 2700);\n  confetti(4200);\n}\n","js/ui/GameUI.js":"/**\n * GameUI — طاولة اللعب. لا تحسب أي نقاط ولا تتحقق من القواعد؛\n * تعرض الحالة العامة القادمة من المحرك وتُرسل حركات اللاعب فقط (HIT / STAY / اختيار هدف).\n */\nimport { h, svgEl, sleep } from '@@js/dom.js@@';\nimport { cardEl, avatarEl, cardName, ACTION_META, logoEl } from '@@js/ui/CardView.js@@';\nimport { seatEl, STATUS_AR } from '@@js/ui/PlayerUI.js@@';\nimport { openModal, closeAllModals } from '@@js/ui/Modal.js@@';\nimport { sfx, isSoundOn, setSound } from '@@js/ui/Sound.js@@';\nimport { confetti, fxBust, fxFreeze, fxFlip7 } from '@@js/ui/Effects.js@@';\nimport { iconBtn, soundIcon, openRules } from '@@js/ui/LobbyUI.js@@';\n\nconst IDLE_SKIP_MS = 45000;\n\n/** صيغ العدد في العربية: واحد، اثنان، 3-10 جمع قلّة، 11+ مفرد منصوب. */\nconst NUM_WORD = n => n === 0 ? 'بلا أرقام' : n === 1 ? 'رقم واحد' : n === 2 ? 'رقمان' : n \u003c= 10 ? `${n} أرقام` : `${n} رقماً`;\nconst PTS_WORD = n => n === 1 ? 'نقطة واحدة' : n === 2 ? 'نقطتان' : n \u003c= 10 ? `${n} نقاط` : `${n} نقطة`;\n\n\nexport class GameUI {\n  /**\n   * api: { uid, isHost, code, send(type,target), busy(), nextRound(), backToLobby(), leave(), skip(pid) }\n   */\n  constructor(root, api) {\n    this.root = root; this.api = api;\n    this.state = null; this.ctx = null; this.lastSeq = null; this.chain = Promise.resolve();\n    this.seen = null; this.lastV = -1; this.vAt = Date.now(); this.modalKey = null; this.modal = null;\n    this.hidden = null; this.targetModal = null; this.lastRound = -1;\n    this.build();\n    this.timer = setInterval(() => this.updateDock(), 1000);\n  }\n  destroy() { clearInterval(this.timer); closeAllModals(); this.root.replaceChildren(); }\n\n  /* ---------- الهيكل الثابت ---------- */\n  build() {\n    const e = this.el = {};\n    e.round = h('span', { class: 'chip' });\n    e.code = h('span', { class: 'chip' }, 'الغرفة ', h('b', { text: this.api.code }));\n    e.goal = h('span', { class: 'chip' });\n    e.snd = h('button', { class: 'icon-btn', 'aria-label': 'الصوت', title: 'الصوت', onclick: () => { setSound(!isSoundOn()); this.refreshSound(); } });\n    e.warn = h('div');\n    e.deckN = h('span', { class: 'n' }); e.discN = h('span', { class: 'n' });\n    e.deck = h('div', { class: 'pile deck', 'aria-label': 'مجموعة السحب' }, cardEl(null, { back: true }), cardEl(null, { back: true }), cardEl(null, { back: true }), e.deckN);\n    e.disc = h('div', { class: 'pile discard', 'aria-label': 'المهملات' }, h('div', { class: 'card back ph' }), e.discN);\n    e.slot = h('div', { class: 'slot' }, h('div', { class: 'ph' }));\n    e.caption = h('div', { class: 'caption', 'aria-live': 'polite' });\n    e.turnline = h('div', { class: 'turnline' });\n    e.stage = h('section', { class: 'panel stage' }, e.turnline, e.deck, h('div', { class: 'show' }, e.slot, e.caption), e.disc);\n    e.mine = h('div'); e.rail = h('div', { class: 'rail' });\n\n    e.hit = h('button', { class: 'btn act-btn hit', id: 'hitBtn', onclick: () => this.act('hit') }, h('b', { text: 'HIT' }), h('small', { text: 'اسحب بطاقة' }));\n    e.stay = h('button', { class: 'btn act-btn stay', id: 'stayBtn', onclick: () => this.act('stay') }, h('b', { text: 'STAY' }), h('small', { text: 'توقّف' }));\n    e.msg = h('div', { class: 'msg', id: 'dockMsg', role: 'status' });\n    e.skip = h('button', { class: 'btn ghost sm skip', id: 'skipBtn', hidden: true });\n    e.res = h('button', { class: 'btn ghost sm skip', id: 'resBtn', hidden: true, text: 'عرض النتائج', onclick: () => { this.hidden = null; this.modalKey = null; this.syncModal(); } });\n    e.dock = h('div', { class: 'dock' }, h('div', { class: 'dock-in' }, e.hit, e.msg, e.stay, e.skip, e.res));\n\n    this.root.replaceChildren(h('div', { class: 'game' },\n      h('div', { class: 'hud' }, h('div', { class: 'brand' }, logoEl(), h('span', { text: 'سبعة الحظ' })), e.code, e.round, e.goal,\n        e.snd, iconBtn('book', 'القواعد', openRules), iconBtn('out', 'مغادرة', () => this.api.leave())),\n      e.warn,\n      h('div', { class: 'board' }, h('div', { class: 'main' }, e.stage, e.mine), e.rail), e.dock));\n    this.refreshSound();\n  }\n  refreshSound() { this.el.snd.replaceChildren(soundIcon(isSoundOn())); this.el.snd.setAttribute('aria-pressed', String(isSoundOn())); }\n\n  async act(type, target) {\n    if (this.api.busy()) return;\n    sfx.click();\n    await this.api.send(type, target);\n    this.updateDock();\n  }\n\n  /* ---------- التحديث ---------- */\n  update(state, ctx) {\n    const first = !this.state;\n    this.state = state; this.ctx = ctx;\n    if (state.v !== this.lastV) { this.lastV = state.v; this.vAt = Date.now(); }\n    if (state.round !== this.lastRound) { this.lastRound = state.round; this.seen = null; this.hidden = null; }\n    const meId = this.api.uid;\n\n    this.el.round.textContent = state.phase === 'gameEnd' ? 'انتهت المباراة' : `الجولة ${state.round}${state.tiebreak ? ' (حسم)' : ''}`;\n    this.el.goal.textContent = `الهدف ${state.targetScore}`;\n    this.el.deckN.textContent = state.deckCount; this.el.discN.textContent = state.discardCount;\n\n    // البطاقات الجديدة (لحركة الطيران)\n    const now = new Set(); state.players.forEach(p => { p.cards.forEach(c => now.add(c.id)); if (p.bustCard) now.add(p.bustCard.id); });\n    const fresh = this.seen ? new Set([...now].filter(id => !this.seen.has(id))) : new Set();\n    this.seen = now;\n\n    const me = state.players.find(p => p.id === meId);\n    const idx = Math.max(0, state.players.findIndex(p => p.id === meId));\n    const others = state.players.map((_, i) => state.players[(idx + 1 + i) % state.players.length]).filter(p => p.id !== meId);\n    const mk = (p, isMe) => seatEl(p, { me: isMe, turn: p.id === state.turnId && state.phase === 'playing', dealer: p.id === state.dealerId, host: p.id === ctx.hostId,\n      online: ctx.online(p.id), targetScore: state.targetScore, fresh });\n    this.el.mine.replaceChildren(...(me ? [mk(me, true)] : []));\n    this.el.rail.replaceChildren(...others.map(p => mk(p, false)));\n    this.flyFresh();\n\n    // لافتة انقطاع المضيف\n    this.el.warn.replaceChildren(ctx.hostOnline ? '' : h('div', { class: 'banner-warn', role: 'alert', text: 'المضيف غير متصل، اللعبة متوقفة حتى يعود.' }));\n\n    // الأحداث والمؤثرات\n    this.consumeEvents(state, first);\n    this.updateDock();\n    this.syncTarget();\n    this.syncModal();\n  }\n\n  flyFresh() {\n    const d = this.el.deck.getBoundingClientRect();\n    this.root.querySelectorAll('.card.fresh').forEach(c => {\n      const r = c.getBoundingClientRect();\n      c.style.setProperty('--fx', (d.left + d.width / 2 - (r.left + r.width / 2)) + 'px');\n      c.style.setProperty('--fy', (d.top + d.height / 2 - (r.top + r.height / 2)) + 'px');\n    });\n  }\n\n  nm(id) { const p = this.state.players.find(x => x.id === id); return p ? p.name : '؟'; }\n\n  /* ---------- الأحداث ---------- */\n  consumeEvents(state, first) {\n    let evs = [];\n    if (this.lastSeq == null) evs = state.v \u003c= 2 ? state.events : [];\n    else evs = state.history.filter(e => e.n > this.lastSeq).slice(-10);\n    this.lastSeq = state.evSeq;\n    for (const ev of evs) this.chain = this.chain.then(() => this.runEvent(ev)).catch(() => {});\n  }\n  showCard(card) {\n    this.el.slot.replaceChildren(cardEl(card));\n    this.el.slot.firstChild.style.setProperty('--card-w', '112px');\n  }\n  say(text, kind = '') { this.el.caption.className = 'caption ' + kind; this.el.caption.textContent = text; }\n  shakeSeat(pid) { const s = this.root.querySelector(`[data-pid=\"${pid}\"]`); if (s) { s.classList.remove('hit-shake'); void s.offsetWidth; s.classList.add('hit-shake'); } }\n\n  async runEvent(ev) {\n    const nm = id => this.nm(id), me = this.api.uid;\n    switch (ev.t) {\n      case 'roundStart':\n        this.el.slot.replaceChildren(h('div', { class: 'ph' }));\n        this.say(`الجولة ${ev.round}، الموزّع: ${nm(ev.dealerId)}${ev.tiebreak ? '. جولة حسم' : ''}`, 'good'); sfx.roundEnd(); await sleep(500); break;\n      case 'deal': this.showCard(ev.card); this.say(`${nm(ev.pid)} استلم ${cardName(ev.card)}`); sfx.draw(); await sleep(320); break;\n      case 'draw':\n        this.showCard(ev.card); sfx.draw();\n        this.say(ev.via === 'flip3' ? `${nm(ev.pid)} يسحب (${ev.step} من 3): ${cardName(ev.card)}` : `${nm(ev.pid)} سحب ${cardName(ev.card)}`);\n        await sleep(ev.via === 'flip3' ? 600 : 700); break;\n      case 'bust': this.say(`${nm(ev.pid)} سحب ${ev.card.value} مكرراً وخسر الجولة`, 'bad'); sfx.bust(); fxBust(); this.shakeSeat(ev.pid); await sleep(900); break;\n      case 'secondUsed': this.say(`${nm(ev.pid)} استخدم الفرصة الثانية ونجا من ${ev.card.value}`, 'good'); sfx.second(); await sleep(800); break;\n      case 'secondKept': this.say(`${nm(ev.pid)} احتفظ بفرصة ثانية`, 'good'); sfx.second(); await sleep(450); break;\n      case 'gift': this.say(`${nm(ev.from)} أهدى فرصة ثانية إلى ${nm(ev.to)}`, 'good'); sfx.second(); await sleep(700); break;\n      case 'discard': this.say('لا أحد يستلم الفرصة الثانية، فأُهملت'); await sleep(500); break;\n      case 'deferred': this.say(`${nm(ev.pid)} سحب ${cardName(ev.card)}، وتُنفَّذ بعد السحبات الثلاث`); await sleep(500); break;\n      case 'needTarget': this.say(ev.pid === me ? 'اختر الهدف' : `${nm(ev.pid)} يختار الهدف…`); await sleep(200); break;\n      case 'freeze': this.say(`${nm(ev.by)} جمّد ${ev.by === ev.target ? 'نفسه' : nm(ev.target)}`, 'ice'); sfx.freeze(); fxFreeze(); await sleep(900); break;\n      case 'flip3': this.say(`${nm(ev.by)} اختار ${ev.by === ev.target ? 'نفسه' : nm(ev.target)} ليسحب ثلاث بطاقات`, 'good'); sfx.flip3(); await sleep(800); break;\n      case 'stay': this.say(`${nm(ev.pid)} توقّف بـ ${ev.score} نقطة`); sfx.stay(); await sleep(600); break;\n      case 'reshuffle': this.say('نفدت المجموعة، فأُعيد خلط المهملات'); await sleep(900); break;\n      case 'deckEmpty': this.say('لا بطاقات متاحة، تنتهي الجولة'); await sleep(700); break;\n      case 'turn': if (ev.pid === me) sfx.turn(); break;\n      case 'flip7': this.say(`${nm(ev.pid)} حقق Flip 7!`, 'good'); sfx.flip7(); fxFlip7(nm(ev.pid)); await sleep(1800); break;\n      case 'roundEnd': sfx.roundEnd(); await sleep(400); break;\n      case 'gameEnd': break;\n      default: break;\n    }\n  }\n\n  /* ---------- شريط الأزرار ---------- */\n  updateDock() {\n    const s = this.state; if (!s) return;\n    const me = s.players.find(p => p.id === this.api.uid);\n    const myTurn = s.phase === 'playing' && s.turnId === this.api.uid && !s.pending;\n    const free = !this.api.busy() && this.ctx.hostOnline;\n    this.el.hit.disabled = !(myTurn && free);\n    this.el.stay.disabled = !(myTurn && free && me && me.cards.length > 0);\n    this.el.stay.title = me && me.cards.length === 0 ? 'اسحب بطاقة أولاً' : '';\n    const m = this.el.msg; m.className = 'msg';\n    let text = '', actor = null;\n    if (s.phase === 'playing') {\n      actor = s.pending ? s.pending.actor : s.turnId;\n      if (s.pending && s.pending.actor === this.api.uid) text = 'اختر الهدف من النافذة';\n      else if (s.pending) text = `${this.nm(s.pending.actor)} يختار هدفاً`;\n      else if (myTurn) { text = 'دورك الآن'; m.classList.add('mine'); }\n      else text = `الدور على ${this.nm(s.turnId)}`;\n      if (myTurn && me && me.cards.length === 0) text = 'دورك: اسحب بطاقة (لا توقّف بلا بطاقات)';\n    } else if (s.phase === 'roundEnd') text = 'انتهت الجولة';\n    else if (s.phase === 'gameEnd') text = 'انتهت المباراة';\n    m.textContent = text;\n    // تخطّي لاعب غائب أو متأخر (للمضيف فقط)\n    const offline = actor && actor !== this.api.uid && !this.ctx.online(actor);\n    const idle = actor && actor !== this.api.uid && Date.now() - this.vAt > IDLE_SKIP_MS;\n    const showSkip = this.api.isHost && s.phase === 'playing' && actor && actor !== this.api.uid && (offline || idle);\n    this.el.skip.hidden = !showSkip;\n    if (showSkip) { this.el.skip.textContent = `تخطّي دور ${this.nm(actor)}`; this.el.skip.onclick = () => this.api.skip(actor); }\n    this.el.res.hidden = !(this.hidden && (s.phase === 'roundEnd' || s.phase === 'gameEnd'));\n  }\n\n  /* ---------- نافذة اختيار الهدف ---------- */\n  syncTarget() {\n    const s = this.state, p = s.pending;\n    const mine = p && p.actor === this.api.uid && s.phase === 'playing';\n    if (!mine) { if (this.targetModal) { this.targetModal.close(); this.targetModal = null; } return; }\n    if (this.targetModal && this.targetModal.key === s.v) return;\n    if (this.targetModal) this.targetModal.close();\n    if (this.api.busy()) return;\n    const titles = { freeze: 'اختر لاعباً لتجميده', flip3: 'اختر لاعباً ليسحب ثلاث بطاقات', gift: 'أهدِ «فرصة ثانية» للاعب' };\n    const hints = { freeze: 'يتوقف فوراً ويثبّت نقاطه. يمكنك اختيار نفسك.', flip3: 'يسحب ثلاث بطاقات متتالية ويخسر إن تكرر رقمه. يمكنك اختيار نفسك.', gift: 'عندك واحدة بالفعل، فتُهدى للاعب نشط لا يملكها.' };\n    const opts = p.options.map(id => {\n      const pl = s.players.find(x => x.id === id), self = id === this.api.uid;\n      const b = h('button', { class: 'opt' + (self ? ' self' : ''), 'data-target': id, onclick: async () => { modal.close(); this.targetModal = null; await this.act('target', id); } },\n        avatarEl(pl.avatar, 40), h('div', null, h('div', { class: 't', text: self ? pl.name + ' (أنت)' : pl.name }),\n          h('div', { class: 's', text: `${NUM_WORD(pl.distinct)}، ${PTS_WORD(pl.live)}` })));\n      return b;\n    });\n    const modal = openModal(h('div', null, h('div', { class: 'target-head' }, cardEl(p.card), h('div', null, h('h2', { text: titles[p.kind] }), h('p', { class: 'lead', text: hints[p.kind] }))), h('div', { class: 'opts' }, opts)), { dismissible: false });\n    modal.key = s.v; this.targetModal = modal;\n  }\n\n  /* ---------- نتائج الجولة / نهاية المباراة ---------- */\n  syncModal() {\n    const s = this.state;\n    if (s.phase !== 'roundEnd' && s.phase !== 'gameEnd') { if (this.modal) { this.modal.close(); this.modal = null; this.modalKey = null; } return; }\n    const key = `${s.round}-${s.phase}`;\n    if (this.modalKey === key || this.hidden === key) return;\n    this.modalKey = key;\n    this.chain = this.chain.then(async () => {\n      await sleep(700);\n      if (!this.state || `${this.state.round}-${this.state.phase}` !== key || this.hidden === key) return;\n      if (this.modal) this.modal.close();\n      this.modal = this.resultModal(key);\n    });\n  }\n  resultModal(key) {\n    const s = this.state, rr = s.roundResult, host = this.api.isHost;\n    if (!rr) return null;\n    const over = s.phase === 'gameEnd';\n    const rows = rr.rows.slice().sort((a, b) => b.totalAfter - a.totalAfter);\n    const detail = r => {\n      if (r.status === 'busted') return 'خسر الجولة (رقم مكرر)';\n      const parts = [`مجموع الأرقام ${r.numbers}`]; if (r.doubled) parts.push('مضاعف ×2'); if (r.adds) parts.push(`إضافات +${r.adds}`); if (r.bonus) parts.push(`مكافأة Flip 7 ‎+${r.bonus}`);\n      return `${STATUS_AR[r.status]}، ${parts.join('، ')}`;\n    };\n    const table = h('table', { class: 'res' }, h('thead', null, h('tr', null, h('th', { text: 'اللاعب' }), h('th', { text: 'الجولة' }), h('th', { text: 'المجموع' }))),\n      h('tbody', null, rows.map(r => {\n        const pl = s.players.find(p => p.id === r.id);\n        return h('tr', { class: r.id === s.winnerId ? 'win' : '' },\n          h('td', null, h('div', { class: 'who-cell' }, avatarEl(pl.avatar, 28), h('div', null, h('div', null, r.name, r.id === rr.flip7Id ? h('span', { class: 'f7tag', text: 'FLIP 7' }) : null), h('div', { class: 'muted', style: { fontSize: '.78rem' }, text: detail(r) })))),\n          h('td', { class: 'num', text: '+' + r.gained }), h('td', { class: 'num', text: r.totalAfter }));\n      })));\n    let head;\n    if (over) {\n      const w = s.players.find(p => p.id === s.winnerId);\n      head = h('div', { style: { textAlign: 'center', marginBottom: '8px' } }, h('div', { style: { display: 'inline-block' } }, avatarEl(w.avatar, 72)),\n        h('h2', { text: s.winnerId === this.api.uid ? 'فزت بالمباراة!' : `الفائز: ${w.name}` }), h('p', { class: 'lead', text: `${w.total} نقطة، والهدف ${s.targetScore}` }));\n      sfx.win(); confetti();\n    } else {\n      head = h('div', null, h('h2', { text: `نتائج الجولة ${rr.round}` }),\n        h('p', { class: 'lead', text: rr.tiebreak ? 'تعادل على المركز الأول، تُلعب جولة حسم بين المتعادلين.' : (rr.flip7Id ? `${this.nm(rr.flip7Id)} حقق Flip 7 وأنهى الجولة.` : 'اقترب الفائز، ننتقل للجولة التالية.') }));\n    }\n    const actions = h('div', { class: 'actions' });\n    if (host) actions.append(over ? h('button', { class: 'btn', id: 'newGameBtn', text: 'لعبة جديدة', onclick: () => { m.close(); this.api.backToLobby(); } })\n      : h('button', { class: 'btn', id: 'nextBtn', text: rr.tiebreak ? 'ابدأ جولة الحسم' : 'ابدأ الجولة التالية', onclick: () => { m.close(); this.act('nextRound'); } }));\n    else actions.append(h('div', { class: 'muted', style: { alignSelf: 'center' }, text: over ? 'ينتظر المضيف لعبة جديدة…' : 'بانتظار المضيف يبدأ الجولة التالية…' }));\n    actions.append(h('button', { class: 'btn ghost', text: 'عرض الطاولة', onclick: () => { this.hidden = key; m.close(); this.updateDock(); } }));\n    if (over) actions.append(h('button', { class: 'btn ghost', text: 'مغادرة', onclick: () => this.api.leave() }));\n    const m = openModal(h('div', null, head, table, actions), { dismissible: false, onClose: () => { if (this.modal === m) this.modal = null; } });\n    return m;\n  }\n}\n","js/ui/LobbyUI.js":"/** LobbyUI — الشاشة الرئيسية، غرفة الانتظار، نافذتا القواعد والإعدادات. */\nimport { h, svgEl, toast, cleanName } from '@@js/dom.js@@';\nimport { cardEl, avatarEl, logoEl, AVATAR_COUNT } from '@@js/ui/CardView.js@@';\nimport { openModal } from '@@js/ui/Modal.js@@';\nimport { isSoundOn, setSound, sfx } from '@@js/ui/Sound.js@@';\nimport { buildDeck } from '@@js/engine/DeckManager.js@@';\n\nconst ICON = {\n  book: '\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5V21M8 7h8\"/>\u003c/svg>',\n  gear: '\u003csvg viewBox=\"0 0 24 24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"3\"/>\u003cpath d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>\u003c/svg>',\n  out: '\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M10 4H5v16h5M15 8l4 4-4 4M9 12h10\"/>\u003c/svg>',\n  sound: '\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/>\u003c/svg>',\n  mute: '\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6\"/>\u003c/svg>'\n};\nexport const iconBtn = (name, label, onclick) => { const b = h('button', { class: 'icon-btn', 'aria-label': label, title: label, onclick }); b.append(svgEl(ICON[name])); return b; };\nexport const soundIcon = on => svgEl(on ? ICON.sound : ICON.mute);\n\n/* ---------- القواعد ---------- */\nexport function rulesNode(onDone) {\n  const d = buildDeck(), n = d.filter(c => c.kind === 'number').length;\n  return h('div', { class: 'rules' },\n    h('h2', { text: 'شرح القواعد' }),\n    h('p', { class: 'lead muted', text: 'لعبة حظ ومخاطرة: اجمع أرقاماً مختلفة، وقرّر متى تتوقّف قبل أن يتكرر رقم.' }),\n    h('h3', { text: 'الهدف' }),\n    h('p', { text: 'كن أول من يبلغ 200 نقطة أو أكثر. الأعلى مجموعاً بعد الجولة الحاسمة يفوز.' }),\n    h('h3', { text: `المجموعة (${d.length} بطاقة)` }),\n    h('ul', null,\n      h('li', { text: `${n} بطاقة أرقام من 0 إلى 12: كل رقم له نسخ بعدده (12 له 12 نسخة، والصفر نسخة واحدة).` }),\n      h('li', { text: 'بطاقات الإضافة +2 و+4 و+6 و+8 و+10 وبطاقة ×2.' }),\n      h('li', { text: 'بطاقات خاصة: Freeze وFlip Three وSecond Chance، ثلاث نسخ لكل منها.' })),\n    h('h3', { text: 'دورك' }),\n    h('ul', null,\n      h('li', { text: 'HIT: اسحب بطاقة. إن كان رقمها موجوداً أمامك فتخسر الجولة (Bust) ونقاطك صفر.' }),\n      h('li', { text: 'STAY: توقّف وثبّت نقاطك. لا تسحب بعدها في هذه الجولة، ولا تستطيع التوقف قبل أن تملك بطاقة.' })),\n    h('h3', { text: 'البطاقات الخاصة' }),\n    h('ul', null,\n      h('li', { text: 'Freeze: تختار لاعباً نشطاً (ولك أن تختار نفسك) فيتوقف إجبارياً ويثبّت نقاطه.' }),\n      h('li', { text: 'Flip Three: تختار لاعباً نشطاً فيسحب 3 بطاقات متتالية. تتوقف السحبات إن خسر أو حقق Flip 7. وإن ظهرت Freeze أو Flip Three فيها فتُنفَّذ بعد السحبات الثلاث.' }),\n      h('li', { text: 'Second Chance: تحميك مرة واحدة من رقم مكرر (تُحذف مع الرقم المكرر). لا تملك أكثر من واحدة؛ الزائدة تُهدى للاعب نشط لا يملكها، وإلا تُهمل.' })),\n    h('h3', { text: 'حساب النقاط' }),\n    h('p', { text: 'مجموع الأرقام ← ×2 إن امتلكتها ← تُضاف بطاقات +N ← مكافأة 15 لمن حقق Flip 7. مثال: 12+10+8+6 = 36، ×2 = 72، +4 = 76 نقطة.' }),\n    h('h3', { text: 'Flip 7' }),\n    h('p', { text: 'إن جمعت 7 أرقام مختلفة تنتهي الجولة فوراً للجميع، وتنال 15 نقطة إضافية، ويُحتسب من لم يخسر. البطاقات الخاصة وبطاقات الإضافة لا تدخل ضمن السبعة.' }),\n    h('h3', { text: 'نهاية المباراة' }),\n    h('p', { text: 'بعد انتهاء الجولة إن بلغ لاعب 200 فأكثر تنتهي المباراة ويفوز الأعلى. وعند التعادل على المركز الأول تُلعب جولة حسم بين المتعادلين.' }),\n    h('div', { class: 'actions' }, h('button', { class: 'btn', text: 'فهمت', onclick: () => onDone && onDone() })));\n}\nexport function openRules() {\n  const m = openModal(rulesNode(() => m.close()));\n  return m;\n}\n\n/* ---------- الإعدادات ---------- */\nexport function openSettings({ onResetName } = {}) {\n  const sw = h('button', { class: 'switch', role: 'switch', 'aria-checked': String(isSoundOn()), 'aria-label': 'الأصوات' });\n  sw.onclick = () => { setSound(!isSoundOn()); sw.setAttribute('aria-checked', String(isSoundOn())); if (isSoundOn()) sfx.click(); };\n  const node = h('div', null, h('h2', { text: 'الإعدادات' }),\n    h('div', { class: 'setrow' }, h('div', null, h('b', { text: 'الأصوات' }), h('div', { class: 'muted', text: 'مؤثرات السحب والخسارة والفوز' })), sw),\n    h('div', { class: 'actions' }, h('button', { class: 'btn', text: 'تم' })));\n  const m = openModal(node);\n  node.querySelector('.actions .btn').onclick = () => m.close();\n  return m;\n}\n\n/* ---------- الشاشة الرئيسية ---------- */\nexport function renderHome(root, { profile, prefillCode, onCreate, onJoin, error }) {\n  let avatar = profile.avatar || 0;\n  const nameIn = h('input', { maxlength: 14, placeholder: 'اكتب اسمك', autocomplete: 'off', value: profile.name || '', 'aria-label': 'اسمك', id: 'nameInput' });\n  const codeIn = h('input', { maxlength: 5, placeholder: 'رمز الغرفة', autocomplete: 'off', value: prefillCode || '', 'aria-label': 'رمز الغرفة', id: 'codeInput', style: { textTransform: 'uppercase', letterSpacing: '.2em', textAlign: 'center' } });\n  const err = h('div', { class: 'err', role: 'alert', id: 'homeErr', text: error || '' });\n  const createBtn = h('button', { class: 'btn wide', id: 'createBtn', text: 'أنشئ غرفة جديدة' });\n  const joinBtn = h('button', { class: 'btn ghost', id: 'joinBtn', text: 'انضمّ' });\n  const picks = Array.from({ length: AVATAR_COUNT }, (_, i) => {\n    const b = h('button', { class: 'av-pick', 'aria-label': 'صورة ' + (i + 1), 'aria-pressed': String(i === avatar) }, avatarEl(i, 48));\n    b.onclick = () => { avatar = i; picks.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); };\n    return b;\n  });\n  const busy = v => { createBtn.disabled = joinBtn.disabled = v; };\n  const guard = async fn => {\n    err.textContent = '';\n    const name = cleanName(nameIn.value);\n    if (!name) { err.textContent = 'اكتب اسمك أولاً'; nameIn.focus(); return; }\n    busy(true);\n    try { await fn({ name, avatar }); } catch (e) { err.textContent = e && e.message ? e.message : 'تعذّر الاتصال'; busy(false); }\n  };\n  createBtn.onclick = () => guard(p => onCreate(p));\n  joinBtn.onclick = () => guard(p => { const c = codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length \u003c 4) throw new Error('اكتب رمز الغرفة كاملاً'); return onJoin({ ...p, code: c }); });\n  codeIn.addEventListener('keydown', e => { if (e.key === 'Enter') joinBtn.click(); });\n  nameIn.addEventListener('keydown', e => { if (e.key === 'Enter') (codeIn.value ? joinBtn : createBtn).click(); });\n\n  const heroCards = h('div', { class: 'hero-cards', 'aria-hidden': 'true' },\n    cardEl({ id: 'h1', kind: 'number', value: 12 }), cardEl({ id: 'h2', kind: 'number', value: 7 }), cardEl({ id: 'h3', kind: 'mod', mod: 'x2', value: 2 }),\n    cardEl({ id: 'h4', kind: 'action', action: 'freeze' }), cardEl({ id: 'h5', kind: 'action', action: 'second' }));\n\n  root.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'home' },\n    h('section', { class: 'hero' }, logoEl(), h('h1', { text: 'سبعة الحظ' }),\n      h('p', { class: 'tag', text: 'اسحب، وتوقّف قبل أن يتكرر رقمك.' }),\n      h('p', { text: 'لعبة ورق جماعية أونلاين لثلاثة إلى ثمانية عشر لاعباً. اجمع سبعة أرقام مختلفة لتقلب الطاولة.' }), heroCards),\n    h('section', { class: 'panel entry' },\n      h('h3', { text: 'اسمك وصورتك' }), nameIn, h('div', { class: 'avatars' }, picks),\n      createBtn, h('div', { class: 'or', text: 'أو ادخل غرفة صديقك' }),\n      h('div', { class: 'row' }, codeIn, joinBtn), err,\n      h('div', { class: 'links' }, h('button', { class: 'btn ghost sm', text: 'شرح القواعد', onclick: openRules }), h('button', { class: 'btn ghost sm', text: 'الإعدادات', onclick: () => openSettings() }))))));\n  return { setError(m) { err.textContent = m; busy(false); }, focus() { (prefillCode ? nameIn : nameIn).focus(); } };\n}\n\n/* ---------- غرفة الانتظار ---------- */\nexport function renderLobby(root, { code, players, hostId, uid, isHost, minPlayers, onStart, onLeave, onKick }) {\n  const link = location.origin + location.pathname + '?room=' + code;\n  const copy = (text, btn, done) => { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { const o = btn.textContent; btn.textContent = done; setTimeout(() => { btn.textContent = o; }, 1400); }, () => prompt('انسخ:', text)); };\n  const copyCode = h('button', { class: 'btn ghost sm', text: 'نسخ الرمز', onclick: () => copy(code, copyCode, 'تم النسخ') });\n  const copyLink = h('button', { class: 'btn ghost sm', text: 'نسخ رابط الدعوة', onclick: () => copy(link, copyLink, 'تم النسخ') });\n  const share = navigator.share ? h('button', { class: 'btn ghost sm', text: 'مشاركة', onclick: () => navigator.share({ title: 'سبعة الحظ', text: 'تعال العب معنا! رمز الغرفة ' + code, url: link }).catch(() => {}) }) : null;\n  const enough = players.length >= minPlayers;\n  const start = isHost ? h('button', { class: 'btn wide', id: 'startBtn', text: 'ابدأ اللعبة', disabled: !enough, onclick: () => { start.disabled = true; onStart(); } }) : null;\n\n  const crown = () => svgEl('\u003csvg class=\"crown\" viewBox=\"0 0 24 24\" aria-label=\"صاحب الغرفة\">\u003cpath d=\"M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4z\"/>\u003c/svg>');\n  const cards = players.map((p, i) => h('div', { class: 'pcard', style: { animationDelay: i * 40 + 'ms' } },\n    avatarEl(p.avatar, 44),\n    h('div', null,\n      h('div', { class: 'nm' }, p.name, p.id === hostId ? crown() : null),\n      h('div', { class: 'sub' }, h('span', { class: 'dot' + (p.connected === false ? ' off' : '') }), p.id === uid ? 'أنت' : (p.connected === false ? 'منقطع' : 'متصل'))),\n    isHost && p.id !== uid ? h('button', { class: 'x', 'aria-label': 'إخراج ' + p.name, title: 'إخراج', text: '✕', onclick: () => onKick(p.id) }) : null));\n\n  root.replaceChildren(h('div', { class: 'wrap' },\n    h('header', { class: 'topbar' }, h('div', { class: 'brand' }, logoEl(), h('span', { text: 'غرفة الانتظار' })),\n      h('div', { class: 'tools' }, iconBtn('book', 'القواعد', openRules), iconBtn('gear', 'الإعدادات', () => openSettings()), iconBtn('out', 'مغادرة', onLeave))),\n    h('div', { class: 'lobby' },\n      h('section', { class: 'panel' }, h('h3', { text: `اللاعبون (${players.length} من 18)` }), h('div', { class: 'plist', style: { marginTop: '12px' } }, cards)),\n      h('section', { class: 'panel codebox' }, h('div', { class: 'lbl', text: 'رمز الغرفة' }), h('div', { class: 'code', id: 'roomCode', text: code }),\n        h('div', null, copyCode, copyLink, share), h('div', { style: { height: '14px' } }), start,\n        h('p', { class: 'start-note', text: isHost ? (enough ? 'جاهز؟ اضغط ابدأ لتوزيع البطاقات.' : `يلزم ${minPlayers} لاعبين على الأقل. شارك الرمز مع أصحابك.`) : 'بانتظار صاحب الغرفة يبدأ اللعبة…' })))));\n}\n","js/ui/Modal.js":"import { h } from '@@js/dom.js@@';\n\nconst open = new Set();\n/** نافذة حوارية. dismissible=false تمنع الإغلاق بالنقر الخارجي/Esc. */\nexport function openModal(content, { dismissible = true, onClose } = {}) {\n  const bg = h('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'modal' }, content));\n  const api = { el: bg, close() { if (!bg.isConnected) return; bg.remove(); open.delete(api); document.removeEventListener('keydown', onKey); if (onClose) onClose(); } };\n  const onKey = e => { if (e.key === 'Escape' && dismissible) api.close(); };\n  if (dismissible) { bg.addEventListener('click', e => { if (e.target === bg) api.close(); }); document.addEventListener('keydown', onKey); }\n  document.body.append(bg); open.add(api);\n  const first = bg.querySelector('button, input'); if (first) first.focus({ preventScroll: true });\n  return api;\n}\nexport const closeAllModals = () => [...open].forEach(m => m.close());\n","js/ui/PlayerUI.js":"/** PlayerUI — مقعد لاعب: الصورة، الاسم، النقاط، عدّاد الأرقام السبعة، البطاقات، الحالة. */\nimport { h } from '@@js/dom.js@@';\nimport { cardEl, avatarEl, NUM_COLORS } from '@@js/ui/CardView.js@@';\n\nexport const STATUS_AR = { active: 'نشط', stayed: 'توقّف', frozen: 'مجمّد', busted: 'خسر الجولة', out: 'خارج الجولة' };\nconst order = c => c.kind === 'number' ? c.value : c.kind === 'mod' ? 100 + (c.mod === 'x2' ? 50 : c.value) : 200;\n\nconst CROWN = '\u003csvg class=\"crown\" viewBox=\"0 0 24 24\" aria-label=\"المضيف\">\u003cpath d=\"M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4z\"/>\u003c/svg>';\n\n/**\n * @param p      لاعب من الحالة العامة\n * @param o      { me, turn, dealer, host, online, targetScore, fresh:Set }\n */\nexport function seatEl(p, o) {\n  const numbers = p.cards.filter(c => c.kind === 'number').map(c => c.value).sort((a, b) => a - b);\n  const cards = p.cards.slice().sort((a, b) => order(a) - order(b));\n  const el = h('article', { class: `seat${o.me ? ' me' : ''}${o.turn ? ' turn' : ''} st-${p.status}`, 'data-pid': p.id, 'aria-label': p.name });\n\n  const nm = h('div', { class: 'nm' }, h('span', { text: p.name }));\n  if (o.host) { const t = document.createElement('template'); t.innerHTML = CROWN; nm.append(t.content.firstElementChild); }\n  if (o.me) nm.append(h('span', { class: 'badge you', text: 'أنت' }));\n  if (o.dealer) nm.append(h('span', { class: 'badge', title: 'الموزّع', text: 'موزّع' }));\n  if (!o.online) nm.append(h('span', { class: 'badge off', text: 'منقطع' }));\n\n  el.append(h('div', { class: 'head' }, avatarEl(p.avatar, o.me ? 50 : 34),\n    h('div', { class: 'who' }, nm, h('div', { class: 'tot' }, 'المجموع ', h('b', { text: p.total }), ` / ${o.targetScore}`))));\n  el.append(h('div', { class: 'goal', 'aria-hidden': 'true' }, h('i', { style: { width: Math.min(100, p.total / o.targetScore * 100) + '%' } })));\n\n  const meter = h('div', { class: 'meter', title: 'أرقام مختلفة: ٧ تعني Flip 7' });\n  for (let i = 0; i \u003c 7; i++) meter.append(h('span', { class: 'pip' + (i \u003c numbers.length ? ' on' : ''), style: i \u003c numbers.length ? { '--pc': NUM_COLORS[numbers[i]] } : {} }));\n  meter.append(h('span', { class: 'cnt', text: `${numbers.length}/7` }));\n  el.append(meter);\n\n  const hand = h('div', { class: 'hand' });\n  for (const c of cards) { const ce = cardEl(c); if (o.fresh && o.fresh.has(c.id)) ce.classList.add('fresh'); hand.append(ce); }\n  if (p.bustCard) { const ce = cardEl(p.bustCard); ce.classList.add('dup'); if (o.fresh && o.fresh.has(p.bustCard.id)) ce.classList.add('fresh'); hand.append(ce); }\n  if (!cards.length && !p.bustCard) hand.append(h('span', { class: 'empty', text: p.status === 'out' ? 'يتفرّج' : 'بلا بطاقات' }));\n  el.append(hand);\n\n  const live = p.status === 'busted' ? 0 : p.live;\n  el.append(h('div', { class: 'foot' }, h('span', { class: 'pill ' + p.status, text: STATUS_AR[p.status] || p.status }),\n    p.inRound ? h('span', { class: 'live' }, live, h('small', { text: 'نقطة بالجولة' })) : null));\n  return el;\n}\n","js/ui/Sound.js":"/** أصوات مولَّدة برمجياً (WebAudio) بدون ملفات — اختيارية ويمكن تعطيلها. */\nimport { store } from '@@js/dom.js@@';\n\nlet ctx = null;\nlet enabled = store('f7_sound') !== false;\n\nexport const isSoundOn = () => enabled;\nexport function setSound(on) { enabled = !!on; store('f7_sound', enabled); }\n\nfunction ac() {\n  if (!enabled) return null;\n  try {\n    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();\n    if (ctx.state === 'suspended') ctx.resume();\n    return ctx;\n  } catch (e) { return null; }\n}\nfunction tone({ f = 440, t = 0, d = 0.15, type = 'sine', v = 0.12, to = null }) {\n  const c = ac(); if (!c) return;\n  const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + t;\n  o.type = type; o.frequency.setValueAtTime(f, at);\n  if (to) o.frequency.exponentialRampToValueAtTime(to, at + d);\n  g.gain.setValueAtTime(0.0001, at);\n  g.gain.exponentialRampToValueAtTime(v, at + 0.012);\n  g.gain.exponentialRampToValueAtTime(0.0001, at + d);\n  o.connect(g).connect(c.destination);\n  o.start(at); o.stop(at + d + 0.03);\n}\nfunction noise({ t = 0, d = 0.2, v = 0.08, hp = 1200 }) {\n  const c = ac(); if (!c) return;\n  const n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), data = buf.getChannelData(0);\n  for (let i = 0; i \u003c n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);\n  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();\n  f.type = 'highpass'; f.frequency.value = hp; src.buffer = buf; g.gain.value = v;\n  src.connect(f).connect(g).connect(c.destination); src.start(c.currentTime + t);\n}\n\nexport const sfx = {\n  draw()      { noise({ d: 0.09, v: 0.07, hp: 2500 }); tone({ f: 520, d: 0.08, type: 'triangle', v: 0.05, to: 760 }); },\n  place(n = 0){ tone({ f: 330 + n * 55, d: 0.16, type: 'triangle', v: 0.09 }); },\n  stay()      { tone({ f: 392, d: 0.12, type: 'sine', v: 0.09 }); tone({ f: 294, t: 0.1, d: 0.2, type: 'sine', v: 0.08 }); },\n  turn()      { tone({ f: 660, d: 0.1, type: 'sine', v: 0.08 }); tone({ f: 990, t: 0.09, d: 0.16, type: 'sine', v: 0.07 }); },\n  bust()      { tone({ f: 220, d: 0.45, type: 'sawtooth', v: 0.11, to: 55 }); noise({ d: 0.3, v: 0.1, hp: 300 }); },\n  freeze()    { for (let i = 0; i \u003c 5; i++) tone({ f: 1500 + i * 260, t: i * 0.045, d: 0.35, type: 'sine', v: 0.04 }); },\n  flip3()     { for (let i = 0; i \u003c 3; i++) tone({ f: 420 + i * 120, t: i * 0.12, d: 0.14, type: 'square', v: 0.05 }); },\n  second()    { tone({ f: 523, d: 0.2, type: 'sine', v: 0.09 }); tone({ f: 784, t: 0.12, d: 0.35, type: 'sine', v: 0.09 }); },\n  flip7()     { [523, 659, 784, 1047, 1319].forEach((f, i) => tone({ f, t: i * 0.09, d: 0.4, type: 'triangle', v: 0.1 })); },\n  win()       { [392, 523, 659, 784, 1047].forEach((f, i) => tone({ f, t: i * 0.13, d: 0.5, type: 'triangle', v: 0.1 })); },\n  roundEnd()  { tone({ f: 330, d: 0.25, type: 'sine', v: 0.09 }); tone({ f: 247, t: 0.2, d: 0.4, type: 'sine', v: 0.09 }); },\n  click()     { tone({ f: 880, d: 0.05, type: 'square', v: 0.03 }); }\n};\n"}</script>
 <script>
-'use strict';
-/* =====================================================================
-   إعدادات Firebase (مشروعك)
-   ===================================================================== */
-const firebaseConfig = {
-  apiKey: "AIzaSyCUShbu2RqML7-4DICZf8XyM9B4hzbpdOQ",
-  authDomain: "ploska-ae755.firebaseapp.com",
-  databaseURL: "https://ploska-ae755-default-rtdb.firebaseio.com",
-  projectId: "ploska-ae755",
-  storageBucket: "ploska-ae755.firebasestorage.app",
-  messagingSenderId: "115680839911",
-  appId: "1:115680839911:web:1220fea64c03c3a9137a42",
-  measurementId: "G-H2ESYN5ZTE"
-};
-const DB_ROOT = 'sa';          // مسار غرف هذه اللعبة في قاعدة البيانات
-const MAX_PEOPLE = 10;
-
-/* =====================================================================
-   مجموعات العناصر — لإضافة مجموعة جديدة أضف كائناً جديداً هنا فقط.
-   كل مجموعة: id فريد، name، و6 عناصر على الأقل. كل عنصر: id, label
-   وإما svg (رسم) أو emoji (رمز).
-   ===================================================================== */
-const svgWrap = inner => `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
-const emo = (id, label, emoji) => ({ id, label, emoji });
-const ITEM_SETS = [
-  { id: 'shapes', name: 'أشكال هندسية', items: [
-    { id: 'circle',   label: 'دائرة',  svg: svgWrap('<circle cx="50" cy="50" r="38" fill="#ff5d73"/>') },
-    { id: 'square',   label: 'مربع',   svg: svgWrap('<rect x="14" y="14" width="72" height="72" rx="8" fill="#4cc9f0"/>') },
-    { id: 'triangle', label: 'مثلث',   svg: svgWrap('<polygon points="50,10 92,88 8,88" fill="#80ed99"/>') },
-    { id: 'star',     label: 'نجمة',   svg: svgWrap('<polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#ffd166"/>') },
-    { id: 'heart',    label: 'قلب',    svg: svgWrap('<path d="M50 88 C10 58 6 30 26 20 C38 14 48 22 50 32 C52 22 62 14 74 20 C94 30 90 58 50 88 Z" fill="#f15bb5"/>') },
-    { id: 'diamond',  label: 'معين',   svg: svgWrap('<polygon points="50,6 92,50 50,94 8,50" fill="#c77dff"/>') }
-  ]},
-  { id: 'drinks', name: 'مشروبات', items: [
-    emo('coffee', 'قهوة', '☕'), emo('boba', 'شاي بوبا', '🧋'), emo('soda', 'مشروب غازي', '🥤'),
-    emo('tea', 'شاي أخضر', '🍵'), emo('juice', 'عصير', '🧃'), emo('cocktail', 'كوكتيل', '🍹')
-  ]},
-  { id: 'dishes', name: 'أطباق', items: [
-    emo('pizza', 'بيتزا', '🍕'), emo('burger', 'برجر', '🍔'), emo('sushi', 'سوشي', '🍣'),
-    emo('pasta', 'معكرونة', '🍝'), emo('taco', 'تاكو', '🌮'), emo('salad', 'سلطة', '🥗')
-  ]},
-  { id: 'animals', name: 'حيوانات', items: [
-    emo('lion', 'أسد', '🦁'), emo('elephant', 'فيل', '🐘'), emo('penguin', 'بطريق', '🐧'),
-    emo('fox', 'ثعلب', '🦊'), emo('turtle', 'سلحفاة', '🐢'), emo('owl', 'بومة', '🦉')
-  ]}
-];
-const SET_BY_ID = Object.fromEntries(ITEM_SETS.map(s => [s.id, s]));
-
-/* =====================================================================
-   أدوات عامة
-   ===================================================================== */
-const $ = (s, r = document) => r.querySelector(s);
-function h(tag, props, ...kids) {
-  const el = document.createElement(tag);
-  for (const k in (props || {})) {
-    const v = props[k];
-    if (v == null || v === false) continue;
-    if (k === 'class') el.className = v;
-    else if (k === 'text') el.textContent = v;
-    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
-    else el.setAttribute(k, v === true ? '' : v);
-  }
-  for (const kid of kids.flat(Infinity)) {
-    if (kid == null || kid === false) continue;
-    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
-  }
-  return el;
-}
-function toast(msg, kind = '') {
-  const t = h('div', { class: 'toast ' + kind, text: msg });
-  $('#toasts').append(t);
-  setTimeout(() => t.classList.add('out'), 2400);
-  setTimeout(() => t.remove(), 2900);
-}
-const rid = () => Math.random().toString(36).slice(2, 10);
-const cleanName = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 14);
-const toArr = v => Array.isArray(v) ? v.slice() : (v && typeof v === 'object' ? Object.keys(v).sort((a, b) => a - b).map(k => v[k]) : []);
-const COLORS = ['#ff5d73', '#ffb703', '#4cc9f0', '#80ed99', '#c77dff', '#ff9f1c', '#2ec4b6', '#f15bb5', '#a0c4ff', '#ffd6a5'];
-const colorOf = id => { let n = 0; for (const ch of String(id)) n = (n * 31 + ch.charCodeAt(0)) >>> 0; return COLORS[n % COLORS.length]; };
-function graphic(item) {
-  const d = h('div', { class: 'gfx' });
-  if (item.svg) d.innerHTML = item.svg; else d.textContent = item.emoji;
-  return d;
-}
-const mini = item => h('span', { class: 'mini', title: item.label }, graphic(item));
-
-/* =====================================================================
-   منطق اللعبة المشترك
-   ===================================================================== */
-const itemsFor = cfg => SET_BY_ID[cfg.setId].items.slice(0, cfg.count);
-function scoreOf(secret, seq) { let c = 0; for (let i = 0; i < secret.length; i++) if (secret[i] === seq[i]) c++; return c; }
-function validSeq(seq, cfg) {
-  if (!SET_BY_ID[cfg.setId] || !Array.isArray(seq) || seq.length !== cfg.count) return false;
-  const ids = itemsFor(cfg).map(i => i.id);
-  return seq.every(x => ids.includes(x)) && new Set(seq).size === seq.length;
-}
-function orderedPlayers(s) {
-  const ids = s.people.map(p => p.id).filter(id => id !== s.organizerId);
-  const ord = (s.order || []).filter(id => ids.includes(id));
-  ids.forEach(id => { if (!ord.includes(id)) ord.push(id); });
-  return ord;
-}
-function currentPlayerId(s) {
-  const t = s.turnOrder || [];
-  if (!t.length) return null;
-  return t[((s.turnIndex % t.length) + t.length) % t.length];
-}
-
-/* =====================================================================
-   أداة ترتيب العناصر (سحب وإفلات + نقر) — تعمل بالماوس واللمس
-   ===================================================================== */
-function createArranger(cfg) {
-  const items = itemsFor(cfg);
-  const byId = Object.fromEntries(items.map(i => [i.id, i]));
-  let slots = Array(cfg.count).fill(null), sel = null, ro = false, drag = null;
-  const slotsEl = h('div', { class: 'slots' }), trayEl = h('div', { class: 'tray' });
-  const root = h('div', { class: 'arranger' }, slotsEl, trayEl);
-
-  const itemEl = it => h('div', { class: 'item', 'data-item': it.id, title: it.label }, graphic(it), h('span', { class: 'lbl', text: it.label }));
-  function paint() {
-    slotsEl.textContent = ''; trayEl.textContent = '';
-    slots.forEach((id, i) => {
-      const isSel = sel && sel.from === 'slot' && sel.index === i;
-      const slot = h('div', { class: 'slot' + (id ? ' filled' : ''), 'data-slot': i }, h('span', { class: 'num', text: i + 1 }));
-      if (id) {
-        const el = itemEl(byId[id]); if (isSel) el.classList.add('sel');
-        slot.append(el);
-        if (!ro) slot.append(h('button', { class: 'x', 'data-remove': i, 'aria-label': 'إزالة', text: '✕' }));
-      }
-      slotsEl.append(slot);
-    });
-    items.filter(it => !slots.includes(it.id)).forEach(it => {
-      const el = itemEl(it);
-      if (sel && sel.from === 'tray' && sel.id === it.id) el.classList.add('sel');
-      trayEl.append(el);
-    });
-    if (!trayEl.children.length) trayEl.append(h('span', { class: 'hint', text: 'كل العناصر وُضعت في خاناتها' }));
-    root.classList.toggle('ro', ro);
-  }
-  const change = () => { if (cfg.onChange) cfg.onChange(); };
-
-  root.addEventListener('pointerdown', e => {
-    if (ro) return;
-    const rm = e.target.closest('[data-remove]');
-    if (rm) { e.preventDefault(); slots[+rm.dataset.remove] = null; sel = null; paint(); change(); return; }
-    const el = e.target.closest('.item[data-item]');
-    if (!el) return;
-    e.preventDefault();
-    const sl = el.closest('[data-slot]');
-    drag = { id: el.dataset.item, from: sl ? 'slot' : 'tray', index: sl ? +sl.dataset.slot : -1, x0: e.clientX, y0: e.clientY, moved: false, ghost: null, src: el };
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onCancel);
-  });
-  function stopListening() {
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', onUp);
-    window.removeEventListener('pointercancel', onCancel);
-  }
-  function highlight(x, y) {
-    root.querySelectorAll('.over').forEach(n => n.classList.remove('over'));
-    const t = document.elementFromPoint(x, y), s = t && t.closest('[data-slot]');
-    if (s && root.contains(s)) s.classList.add('over');
-  }
-  function onMove(e) {
-    if (!drag) return;
-    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
-      drag.moved = true;
-      const r = drag.src.getBoundingClientRect();
-      drag.ghost = drag.src.cloneNode(true);
-      drag.ghost.classList.add('ghost-item');
-      drag.ghost.style.width = r.width + 'px'; drag.ghost.style.height = r.height + 'px';
-      document.body.append(drag.ghost);
-      drag.src.classList.add('dragging');
-    }
-    if (drag.moved) { drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; highlight(e.clientX, e.clientY); }
-  }
-  function onCancel() {
-    stopListening();
-    if (drag && drag.ghost) drag.ghost.remove();
-    drag = null; paint();
-  }
-  function onUp(e) {
-    stopListening();
-    const d = drag; drag = null;
-    if (!d) return;
-    if (d.ghost) d.ghost.remove();
-    root.querySelectorAll('.over').forEach(n => n.classList.remove('over'));
-    if (d.moved) {
-      const t = document.elementFromPoint(e.clientX, e.clientY), s = t && t.closest('[data-slot]');
-      const target = s && root.contains(s) ? +s.dataset.slot : -1;
-      if (target >= 0) {
-        if (d.from === 'tray') slots[target] = d.id;
-        else if (d.index !== target) { const tmp = slots[target]; slots[target] = slots[d.index]; slots[d.index] = tmp; }
-      } else if (d.from === 'slot') slots[d.index] = null;   // سحبه خارج الخانات = إزالة
-      sel = null; paint(); change();
-    } else tap(d);
-  }
-  function tap(d) {
-    if (d.from === 'tray') {
-      sel = (sel && sel.from === 'tray' && sel.id === d.id) ? null : { from: 'tray', id: d.id };
-    } else if (sel && sel.from === 'slot' && sel.index === d.index) sel = null;
-    else if (sel && sel.from === 'tray') { slots[d.index] = sel.id; sel = null; change(); }
-    else if (sel && sel.from === 'slot') { const tmp = slots[d.index]; slots[d.index] = slots[sel.index]; slots[sel.index] = tmp; sel = null; change(); }
-    else sel = { from: 'slot', index: d.index };
-    paint();
-  }
-  root.addEventListener('click', e => {
-    if (ro) return;
-    const s = e.target.closest('[data-slot]');
-    if (!s || e.target.closest('.item') || e.target.closest('[data-remove]')) return;
-    const i = +s.dataset.slot;
-    if (slots[i]) return;
-    if (sel && sel.from === 'tray') { slots[i] = sel.id; sel = null; }
-    else if (sel && sel.from === 'slot') { slots[i] = slots[sel.index]; slots[sel.index] = null; sel = null; }
-    else return;
-    paint(); change();
-  });
-
-  paint();
-  return {
-    el: root,
-    getSeq: () => slots.slice(),
-    isFull: () => slots.every(Boolean),
-    load(seq) {
-      slots = Array(cfg.count).fill(null);
-      (seq || []).slice(0, cfg.count).forEach((id, i) => { if (byId[id] && !slots.includes(id)) slots[i] = id; });
-      sel = null; paint();
-    },
-    clear() { slots.fill(null); sel = null; paint(); change(); },
-    shuffle() {
-      const ids = items.map(i => i.id);
-      const buf = new Uint32Array(ids.length); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(buf) : buf.forEach((_, i) => buf[i] = Math.random() * 4e9);
-      for (let i = ids.length - 1; i > 0; i--) { const j = buf[i] % (i + 1); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-      slots = ids; sel = null; paint(); change();
-    },
-    setReadonly(v) { if (ro !== v) { ro = v; sel = null; paint(); } },
-    shake() { slotsEl.classList.remove('shake'); void slotsEl.offsetWidth; slotsEl.classList.add('shake'); }
-  };
-}
-
-/* =====================================================================
-   المحرك المحلي (جهاز واحد) — الترتيب السري محفوظ داخل المتغير secret فقط
-   ===================================================================== */
-function createLocalDriver() {
-  let secret = null;
-  const st = {
-    mode: 'local', phase: 'lobby', round: 0, setId: 'shapes', count: 6, maxAttempts: 0,
-    people: [{ id: 'p1', name: 'لاعب 1' }, { id: 'p2', name: 'لاعب 2' }, { id: 'p3', name: 'لاعب 3' }],
-    organizerId: 'p1', order: ['p2', 'p3'], turnOrder: [], turnIndex: 0, attempts: [], result: null
-  };
-  const finish = (winnerId, reason) => {
-    const w = st.people.find(p => p.id === winnerId);
-    st.result = { winnerId, winnerName: w ? w.name : null, winnerAttempt: winnerId ? st.attempts.length : null, revealed: secret.slice(), reason };
-    st.phase = 'finished'; secret = null;
-  };
-  const startRound = () => { st.phase = 'secret'; st.round++; st.attempts = []; st.result = null; st.turnOrder = []; st.turnIndex = 0; secret = null; };
-  return {
-    state: st,
-    cx() { return { myId: null, isAdmin: true, isOrganizer: true, myTurn: st.phase === 'playing', currentId: currentPlayerId(st), orgMissing: false, local: true }; },
-    setSetting(k, v) {
-      if (k === 'setId' && !SET_BY_ID[v]) return;
-      if (k === 'count' && ![4, 5, 6].includes(v)) return;
-      if (k === 'maxAttempts') v = Math.max(0, Math.min(99, Number(v) || 0));
-      st[k] = v; render();
-    },
-    setOrganizer(id) { if (st.people.some(p => p.id === id)) { st.organizerId = id; render(); } },
-    moveOrder(id, dir) {
-      const ord = orderedPlayers(st), i = ord.indexOf(id), j = i + dir;
-      if (i < 0 || j < 0 || j >= ord.length) return;
-      [ord[i], ord[j]] = [ord[j], ord[i]]; st.order = ord; render();
-    },
-    rename(id, name) { const p = st.people.find(x => x.id === id), n = cleanName(name); if (p && n) { p.name = n; render(); } },
-    addPerson() { if (st.people.length < MAX_PEOPLE) { st.people.push({ id: rid(), name: 'لاعب ' + (st.people.length + 1) }); render(); } },
-    removePerson(id) {
-      if (st.people.length <= 2) return;
-      st.people = st.people.filter(p => p.id !== id);
-      if (st.organizerId === id) st.organizerId = st.people[0].id;
-      render();
-    },
-    toSecret() { if (st.people.length < 2 || !orderedPlayers(st).length) return; startRound(); render(); },
-    approveSecret(seq) {
-      if (st.phase !== 'secret' || !validSeq(seq, st)) return false;
-      secret = seq.slice(); st.phase = 'playing'; st.turnOrder = orderedPlayers(st); st.turnIndex = 0; st.attempts = [];
-      render(); return true;
-    },
-    submitAttempt(seq) {
-      if (st.phase !== 'playing' || !secret || !validSeq(seq, st)) return null;
-      const cur = currentPlayerId(st), p = st.people.find(x => x.id === cur), n = st.attempts.length + 1;
-      const score = scoreOf(secret, seq);
-      const a = { id: 'a' + n, pid: cur, name: p.name, n, seq: seq.slice(), score };
-      st.attempts.push(a);
-      const won = score === st.count, limit = st.maxAttempts > 0 && n >= st.maxAttempts;
-      if (won) finish(cur, 'win'); else if (limit) finish(null, 'limit'); else st.turnIndex++;
-      render(); return a;
-    },
-    endRound() { if (st.phase === 'playing' && secret) { finish(null, 'ended'); render(); } },
-    sameSettings() { startRound(); render(); },
-    backToLobby() { st.phase = 'lobby'; st.attempts = []; st.result = null; secret = null; render(); },
-    leave() { secret = null; }
-  };
-}
-
-/* =====================================================================
-   المحرك الأونلاين — المنظّم هو «الحكم»: الترتيب السري يبقى في متصفحه فقط
-   ولا يُكتب في Firebase ولا يصل لأجهزة اللاعبين. اللاعب يرسل محاولته،
-   والمنظّم يحسب النتيجة (عدد المواقع الصحيحة فقط) ويكتبها.
-   ===================================================================== */
-function createOnlineDriver(code, me) {
-  const root = firebase.database().ref(`${DB_ROOT}/${code}`);
-  const R = { meta: root.child('meta'), players: root.child('players'), attempts: root.child('attempts'), pending: root.child('pending'), kicked: root.child('kicked') };
-  const TS = firebase.database.ServerValue.TIMESTAMP;
-  const st = { mode: 'online', code, phase: 'lobby', round: 0, setId: 'shapes', count: 6, maxAttempts: 0, people: [], hostId: null, organizerId: null, order: [], turnOrder: [], turnIndex: 0, attempts: [], result: null, waiting: false, waitingAt: 0 };
-  let meta = null, pl = {}, att = {}, secret = null, cfg = null, counter = 0, turnIdx = 0, joined = false, kickedFlag = false, abortSent = false, queue = Promise.resolve();
-  const offs = [];
-  const listen = (ref, ev, fn) => { ref.on(ev, fn); offs.push(() => ref.off(ev, fn)); };
-
-  const adminId = () => st.people.some(p => p.id === st.hostId) ? st.hostId : (st.people[0] && st.people[0].id);
-
-  function derive() {
-    if (!meta) return;
-    st.phase = ['lobby', 'secret', 'playing', 'finished', 'aborted'].includes(meta.status) ? meta.status : 'lobby';
-    st.round = Number(meta.round) || 0;
-    st.setId = SET_BY_ID[meta.setId] ? meta.setId : 'shapes';
-    st.count = [4, 5, 6].includes(Number(meta.count)) ? Number(meta.count) : 6;
-    st.maxAttempts = Math.max(0, Number(meta.maxAttempts) || 0);
-    st.hostId = meta.hostId; st.organizerId = meta.organizerId;
-    st.order = toArr(meta.order); st.turnOrder = toArr(meta.turnOrder); st.turnIndex = Number(meta.turnIndex) || 0;
-    st.people = Object.keys(pl).map(id => ({ id, name: cleanName(pl[id] && pl[id].name) || 'لاعب', joinedAt: Number(pl[id] && pl[id].joinedAt) || 0 }))
-      .sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1));
-    const showAtt = ['playing', 'finished', 'aborted'].includes(st.phase);
-    st.attempts = showAtt ? Object.keys(att || {}).map(k => {
-      const a = att[k] || {};
-      return { id: k, pid: a.pid, name: cleanName(a.name), n: Number(a.n) || 0, seq: toArr(a.seq).map(String), score: Number(a.score) || 0 };
-    }).sort((a, b) => a.n - b.n) : [];
-    st.result = st.phase === 'finished' ? { winnerId: meta.winnerId || null, winnerName: meta.winnerName || null, winnerAttempt: Number(meta.winnerAttempt) || null, revealed: toArr(meta.revealed).map(String), reason: meta.reason || 'ended' } : null;
-    if (st.waiting && (st.attempts.length > st.waitingAt || st.phase !== 'playing')) st.waiting = false;
-  }
-
-  function duties() {
-    if (st.phase !== 'playing') abortSent = false;
-    if (st.organizerId !== me.id || st.phase !== 'playing') return;
-    if (!secret) {            // أُعيد تحميل صفحة المنظّم: فُقد الترتيب السري
-      if (!abortSent) { abortSent = true; R.meta.update({ status: 'aborted' }); }
-      return;
-    }
-    const t = st.turnOrder;
-    if (t.length) {           // تخطّي اللاعب الغائب
-      let idx = turnIdx, guard = 0;
-      while (guard < t.length && !pl[t[idx % t.length]]) { idx++; guard++; }
-      if (idx !== turnIdx && guard < t.length) { turnIdx = idx; R.meta.update({ turnIndex: idx }); }
-    }
-  }
-
-  function handlePending(pid, data) {
-    if (st.organizerId !== me.id || !secret || st.phase !== 'playing') return Promise.resolve();
-    const t = st.turnOrder, cur = t.length ? t[((turnIdx % t.length) + t.length) % t.length] : null;
-    const seq = toArr(data && data.seq).map(String), p = st.people.find(x => x.id === pid);
-    if (pid !== cur || !p || !validSeq(seq, cfg)) return R.pending.child(pid).remove();
-    counter++;
-    const score = scoreOf(secret, seq), key = R.attempts.push().key, upd = {};
-    upd['attempts/' + key] = { pid, name: p.name, n: counter, seq, score, ts: TS };
-    upd['pending/' + pid] = null;
-    const won = score === cfg.count, limit = st.maxAttempts > 0 && counter >= st.maxAttempts;
-    if (won || limit) {
-      Object.assign(upd, { 'meta/status': 'finished', 'meta/revealed': secret, 'meta/reason': won ? 'win' : 'limit', 'meta/winnerId': won ? pid : null, 'meta/winnerName': won ? p.name : null, 'meta/winnerAttempt': won ? counter : null });
-      secret = null;
-    } else {
-      turnIdx++;
-      let guard = 0; while (guard < t.length && !pl[t[turnIdx % t.length]]) { turnIdx++; guard++; }
-      upd['meta/turnIndex'] = turnIdx;
-    }
-    return root.update(upd);
-  }
-
-  const refresh = () => { derive(); duties(); render(); };
-
-  const api = {
-    state: st,
-    cx() {
-      const admin = adminId(), cur = currentPlayerId(st);
-      return { myId: me.id, isAdmin: admin === me.id, isOrganizer: st.organizerId === me.id, myTurn: st.phase === 'playing' && cur === me.id, currentId: cur,
-        orgMissing: (st.phase === 'secret' || st.phase === 'playing') && !st.people.some(p => p.id === st.organizerId), local: false, adminId: admin };
-    },
-    async start() {
-      await R.kicked.child(me.id).remove();
-      listen(R.meta, 'value', s => { meta = s.val(); if (!meta && joined) { toast('تم إغلاق الغرفة', 'err'); leaveToHome(); return; } refresh(); });
-      listen(R.players, 'value', s => {
-        pl = s.val() || {};
-        if (joined && !pl[me.id] && !kickedFlag) { R.players.child(me.id).set({ name: me.name, joinedAt: me.joinedAt || TS }); R.players.child(me.id).onDisconnect().remove(); }
-        if (pl[me.id] && pl[me.id].joinedAt) me.joinedAt = pl[me.id].joinedAt;
-        refresh();
-      });
-      listen(R.attempts, 'value', s => { att = s.val() || {}; refresh(); });
-      listen(R.kicked.child(me.id), 'value', s => { if (s.val()) { kickedFlag = true; toast('تم إخراجك من الغرفة', 'err'); leaveToHome(); } });
-      listen(R.pending, 'child_added', s => { const k = s.key, v = s.val(); queue = queue.then(() => handlePending(k, v)).catch(() => {}); });
-      await R.players.child(me.id).set({ name: me.name, joinedAt: TS });
-      R.players.child(me.id).onDisconnect().remove();
-      joined = true;
-    },
-    setSetting(k, v) {
-      if (k === 'setId' && !SET_BY_ID[v]) return;
-      if (k === 'count' && ![4, 5, 6].includes(v)) return;
-      if (k === 'maxAttempts') v = Math.max(0, Math.min(99, Number(v) || 0));
-      R.meta.update({ [k]: v });
-    },
-    setOrganizer(id) { R.meta.update({ organizerId: id }); },
-    moveOrder(id, dir) {
-      const ord = orderedPlayers(st), i = ord.indexOf(id), j = i + dir;
-      if (i < 0 || j < 0 || j >= ord.length) return;
-      [ord[i], ord[j]] = [ord[j], ord[i]]; R.meta.update({ order: ord });
-    },
-    rename(id, name) { const n = cleanName(name); if (id === me.id && n) { me.name = n; R.players.child(me.id).update({ name: n }); } },
-    removePerson(id) {
-      if (id === me.id) return;
-      const u = { ['players/' + id]: null, ['kicked/' + id]: true };
-      if (st.organizerId === id) u['meta/organizerId'] = me.id;
-      root.update(u);
-    },
-    toSecret() {
-      if (!orderedPlayers(st).length || !st.people.some(p => p.id === st.organizerId)) return;
-      root.update({ attempts: null, pending: null, 'meta/status': 'secret', 'meta/round': st.round + 1, 'meta/revealed': null, 'meta/reason': null, 'meta/winnerId': null, 'meta/winnerName': null, 'meta/winnerAttempt': null, 'meta/turnOrder': null, 'meta/turnIndex': 0 });
-    },
-    approveSecret(seq) {
-      if (st.organizerId !== me.id || st.phase !== 'secret') return false;
-      const c = { setId: st.setId, count: st.count };
-      if (!validSeq(seq, c)) return false;
-      const turn = orderedPlayers(st);
-      if (!turn.length) { toast('لا يوجد لاعبون في الغرفة', 'err'); return false; }
-      cfg = c; secret = seq.slice(); counter = 0; turnIdx = 0; abortSent = false;
-      R.meta.update({ status: 'playing', turnOrder: turn, turnIndex: 0 }).catch(() => { secret = null; toast('تعذّر الاعتماد، حاول مرة ثانية', 'err'); view.key = null; render(); });
-      return true;
-    },
-    submitAttempt(seq) {
-      if (st.phase !== 'playing' || st.waiting || !validSeq(seq, st)) return false;
-      st.waiting = true; st.waitingAt = st.attempts.length;
-      const at = st.waitingAt;
-      R.pending.child(me.id).set({ seq, t: TS }).catch(() => { st.waiting = false; toast('تعذّر الإرسال', 'err'); render(); });
-      setTimeout(() => {
-        if (st.waiting && st.waitingAt === at && st.attempts.length === at) {
-          st.waiting = false; R.pending.child(me.id).remove(); toast('المنظّم لم يرد، تأكد أنه متصل', 'err'); render();
-        }
-      }, 9000);
-      return true;
-    },
-    endRound() {
-      if (st.organizerId !== me.id || !secret) return;
-      const rev = secret; secret = null;
-      R.meta.update({ status: 'finished', revealed: rev, reason: 'ended', winnerId: null, winnerName: null, winnerAttempt: null });
-    },
-    sameSettings() { api.toSecret(); },
-    backToLobby() {
-      root.update({ attempts: null, pending: null, 'meta/status': 'lobby', 'meta/revealed': null, 'meta/reason': null, 'meta/winnerId': null, 'meta/winnerName': null, 'meta/winnerAttempt': null, 'meta/turnOrder': null, 'meta/turnIndex': 0 });
-    },
-    leave() {
-      offs.forEach(f => f()); offs.length = 0; joined = false; secret = null;
-      const last = st.people.length <= 1;
-      R.players.child(me.id).onDisconnect().cancel();
-      if (last) root.remove(); else R.players.child(me.id).remove();
-    }
-  };
-  return api;
-}
-
-/* =====================================================================
-   الواجهة
-   ===================================================================== */
-const app = $('#app'), layer = $('#layer');
-let D = null, S = null;
-const view = { key: null, p: null, coverRound: -1, coverOk: false };
-
-function mount(node, key, keepScroll) {
-  const y = window.scrollY;
-  app.replaceChildren(node);
-  view.key = key;
-  if (!key.startsWith('play')) { view.p = null; setLayer(null); }
-  window.scrollTo(0, keepScroll ? y : 0);
-}
-function setLayer(node) {
-  layer.replaceChildren();
-  if (node) { layer.append(h('div', { class: 'modal' }, node)); layer.classList.add('on'); } else layer.classList.remove('on');
-}
-
-function render() {
-  if (!D) return;
-  S = D.state;
-  const c = D.cx();
-  if (S.phase === 'lobby') renderLobby(c);
-  else if (S.phase === 'secret') renderSecret(c);
-  else if (S.phase === 'playing' || S.phase === 'finished') renderPlay(c);
-  else if (S.phase === 'aborted') renderAborted(c);
-}
-function leaveToHome() { if (D) { try { D.leave(); } catch (e) {} } D = null; S = null; history.replaceState(null, '', location.pathname); showHome(); }
-function leaveGame() { if (confirm('تبي تخرج من اللعبة؟')) leaveToHome(); }
-
-function topbar(c, extra) {
-  return h('header', { class: 'topbar' },
-    h('div', { class: 'brand' }, h('span', { class: 'logo', text: '🧩' }), h('b', { text: 'الترتيب السري' })),
-    h('div', { class: 'tb-right' }, extra, h('button', { class: 'ghost sm', onclick: leaveGame, text: 'خروج' })));
-}
-function roomChips() {
-  return [S.mode === 'online' ? h('span', { class: 'chip' }, 'الغرفة ', h('b', { text: S.code })) : h('span', { class: 'chip', text: 'جهاز واحد' }),
-    S.round ? h('span', { class: 'chip', text: 'الجولة ' + S.round }) : null];
-}
-function orgBanner(c) {
-  if (!c.orgMissing) return null;
-  return h('div', { class: 'warn' }, h('span', { text: '⚠️ غادر المنظّم الغرفة، ولا يمكن إكمال الجولة.' }),
-    c.isAdmin ? h('button', { class: 'btn sm', onclick: () => D.backToLobby(), text: 'العودة للإعداد' }) : null);
-}
-
-/* ---------- الشاشة الرئيسية ---------- */
-function showHome() {
-  const params = new URLSearchParams(location.search);
-  let saved = ''; try { saved = localStorage.getItem('sa_name') || ''; } catch (e) {}
-  const err = h('div', { class: 'err' });
-  const nameIn = h('input', { maxlength: 14, placeholder: 'اسمك', autocomplete: 'off', value: saved, 'aria-label': 'اسمك' });
-  const codeIn = h('input', { maxlength: 6, placeholder: 'رمز الغرفة', autocomplete: 'off', style: { textTransform: 'uppercase' }, value: (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), 'aria-label': 'رمز الغرفة' });
-  const createBtn = h('button', { class: 'btn big', text: '➕ إنشاء غرفة جديدة' });
-  const joinBtn = h('button', { class: 'btn alt big', text: 'دخول الغرفة' });
-  const setErr = m => { err.textContent = m || ''; };
-
-  async function enter(creating) {
-    setErr('');
-    const name = cleanName(nameIn.value);
-    if (!name) return setErr('اكتب اسمك أول');
-    const wanted = codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!creating && wanted.length < 3) return setErr('اكتب رمز الغرفة');
-    if (typeof firebase === 'undefined') return setErr('تعذّر تحميل Firebase. افتح اللعبة من رابط GitHub Pages أو جرّب «جهاز واحد».');
-    try { localStorage.setItem('sa_name', name); } catch (e) {}
-    createBtn.disabled = joinBtn.disabled = true;
-    try {
-      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-      const db = firebase.database(), me = { id: rid(), name }; let code = null;
-      if (creating) {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        for (let i = 0; i < 6 && !code; i++) {
-          let c = ''; for (let k = 0; k < 4; k++) c += chars[Math.floor(Math.random() * chars.length)];
-          const res = await db.ref(`${DB_ROOT}/${c}/meta`).transaction(cur => cur ? undefined : { hostId: me.id, organizerId: me.id, status: 'lobby', setId: 'shapes', count: 6, maxAttempts: 0, round: 0 });
-          if (res.committed) code = c;
-        }
-        if (!code) throw new Error('تعذّر إنشاء الغرفة، حاول مرة ثانية');
-      } else {
-        code = wanted;
-        const m = await db.ref(`${DB_ROOT}/${code}/meta`).once('value');
-        if (!m.exists()) throw new Error('ما لقيت غرفة بهذا الرمز');
-        const ps = await db.ref(`${DB_ROOT}/${code}/players`).once('value');
-        if (ps.numChildren() >= MAX_PEOPLE) throw new Error('الغرفة ممتلئة');
-      }
-      D = createOnlineDriver(code, me);
-      await D.start();
-      history.replaceState(null, '', '?room=' + code);
-    } catch (e) {
-      if (D) { try { D.leave(); } catch (x) {} D = null; }
-      setErr(e && e.message ? e.message : 'تعذّر الاتصال، تأكد من الإنترنت وقواعد Firebase');
-      createBtn.disabled = joinBtn.disabled = false;
-    }
-  }
-  createBtn.onclick = () => enter(true);
-  joinBtn.onclick = () => enter(false);
-  [nameIn, codeIn].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') (codeIn.value ? joinBtn : createBtn).click(); }));
-
-  const preview = SET_BY_ID.shapes.items.map(i => h('span', { class: 'mini', style: { width: '40px', height: '40px' } }, graphic(i)));
-  mount(h('div', null,
-    h('div', { class: 'hero' }, h('h1', { text: 'الترتيب السري' }), h('p', { text: 'منظّم يخبّي ترتيباً سرياً، والباقي يكتشفونه بالتناوب!' }), h('div', { class: 'shapes' }, preview)),
-    h('div', { class: 'cols' },
-      h('section', { class: 'panel' }, h('h3', { text: '🌐 لعب أونلاين مع الأصحاب' }),
-        h('div', { class: 'stack' }, nameIn, createBtn, h('div', { class: 'divider', text: 'أو ادخل غرفة صديقك' }), codeIn, joinBtn, err)),
-      h('section', { class: 'panel' }, h('h3', { text: '📱 لعب على جهاز واحد' }),
-        h('div', { class: 'stack' },
-          h('p', { class: 'muted', text: 'مناسب لو أنتم مجتمعين حول جهاز واحد. المنظّم يرتّب بشكل سري ثم يسلّم الجهاز.' }),
-          h('button', { class: 'btn big', text: '▶ ابدأ اللعب المحلي', onclick: () => { D = createLocalDriver(); render(); } }),
-          h('h3', { text: 'طريقة اللعب', style: { marginTop: '10px' } }),
-          h('ol', { class: 'rules' },
-            h('li', { text: 'المنظّم يرتّب العناصر ترتيباً سرياً.' }),
-            h('li', { text: 'كل لاعب بدوره يرتّب العناصر ويؤكّد.' }),
-            h('li', { text: 'تظهر لك فقط عدد العناصر في مكانها الصحيح.' }),
-            h('li', { text: 'أول من يصيب كل الأماكن يفوز!' })))))), 'home');
-}
-
-/* ---------- شاشة الإعداد ---------- */
-function renderLobby(c) {
-  const s = S, isAdmin = c.isAdmin, local = s.mode === 'local';
-  const players = orderedPlayers(s);
-  const byId = id => s.people.find(p => p.id === id);
-  const canStart = isAdmin && players.length >= 1 && !!byId(s.organizerId);
-
-  const people = s.people.map(p => {
-    const isOrg = p.id === s.organizerId, isMe = p.id === c.myId;
-    const canRename = local || isMe, canRemove = local ? s.people.length > 2 : (isAdmin && !isMe);
-    return h('div', { class: 'prow' + (isOrg ? ' org' : '') },
-      h('span', { class: 'avatar', style: { background: colorOf(p.id) }, text: p.name.slice(0, 1) }),
-      h('span', { class: 'pname', text: p.name }),
-      isMe ? h('span', { class: 'badge cy', text: 'أنت' }) : null,
-      !local && p.id === c.adminId ? h('span', { class: 'badge', text: 'المضيف' }) : null,
-      isAdmin ? h('button', { class: 'mini-btn' + (isOrg ? ' on' : ''), text: isOrg ? '🎩 المنظّم' : 'اجعله منظّماً', onclick: () => D.setOrganizer(p.id) })
-        : (isOrg ? h('span', { class: 'badge gold', text: '🎩 المنظّم' }) : null),
-      canRename ? h('button', { class: 'mini-btn', 'aria-label': 'تعديل الاسم', text: '✎', onclick: () => { const n = prompt('اكتب الاسم', p.name); if (n != null) D.rename(p.id, n); } }) : null,
-      canRemove ? h('button', { class: 'mini-btn danger', 'aria-label': 'حذف', text: '✕', onclick: () => D.removePerson(p.id) }) : null);
-  });
-
-  const order = players.map((id, i) => {
-    const p = byId(id);
-    return h('div', { class: 'orow' }, h('span', { class: 'no', text: i + 1 }), h('span', { class: 'pname', text: p.name }),
-      isAdmin ? [h('button', { class: 'mini-btn', text: '▲', disabled: i === 0, 'aria-label': 'أعلى', onclick: () => D.moveOrder(id, -1) }),
-        h('button', { class: 'mini-btn', text: '▼', disabled: i === players.length - 1, 'aria-label': 'أسفل', onclick: () => D.moveOrder(id, 1) })] : null);
-  });
-
-  const setCards = ITEM_SETS.map(set => h('button', { class: 'setcard' + (set.id === s.setId ? ' on' : ''), disabled: !isAdmin, onclick: () => D.setSetting('setId', set.id) },
-    h('div', { class: 'prev' }, set.items.slice(0, s.count).map(mini)), h('b', { text: set.name })));
-  const countSeg = h('div', { class: 'seg' }, [4, 5, 6].map(n => h('button', { class: n === s.count ? 'on' : '', disabled: !isAdmin, text: n + ' عناصر', onclick: () => D.setSetting('count', n) })));
-  const maxSel = h('select', { disabled: !isAdmin, 'aria-label': 'حد المحاولات', onchange: e => D.setSetting('maxAttempts', Number(e.target.value)) },
-    [0, 8, 12, 16, 20, 30].map(n => h('option', { value: n, selected: n === s.maxAttempts, text: n ? `حد أقصى ${n} محاولة` : 'بدون حد للمحاولات' })));
-
-  const invite = !local ? h('section', { class: 'panel' }, h('div', { class: 'invite' },
-    h('div', null, h('div', { class: 'muted', text: 'رمز الغرفة' }), h('div', { class: 'code', text: s.code })),
-    h('button', { class: 'btn alt sm', text: '🔗 نسخ رابط الدعوة', onclick: e => {
-      const link = location.origin + location.pathname + '?room=' + s.code;
-      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => { e.target.textContent = 'تم النسخ ✓'; }, () => prompt('انسخ الرابط:', link));
-    } }))) : null;
-
-  mount(h('div', null,
-    topbar(c, roomChips()), invite,
-    h('div', { class: 'cols' },
-      h('section', { class: 'panel' }, h('h3', { text: `👥 المشاركون (${s.people.length})` }), people,
-        local ? h('button', { class: 'btn alt sm', text: '➕ إضافة لاعب', disabled: s.people.length >= MAX_PEOPLE, onclick: () => D.addPerson() }) : h('p', { class: 'muted', text: 'اللي ينضم أثناء الجولة يتفرّج للجولة الجاية.' })),
-      h('section', { class: 'panel' }, h('h3', { text: '🔢 ترتيب الأدوار' }), order.length ? order : h('div', { class: 'empty', text: 'لازم لاعب واحد على الأقل غير المنظّم' }),
-        h('p', { class: 'muted', text: 'المنظّم لا يلعب، يحكم فقط.' }))),
-    h('section', { class: 'panel' }, h('h3', { text: '🎨 إعدادات الجولة' + (isAdmin ? '' : ' (يغيّرها المضيف)') }),
-      h('div', { class: 'sets' }, setCards),
-      h('div', { class: 'row', style: { marginTop: '14px' } }, h('span', { class: 'muted', text: 'عدد العناصر:' }), countSeg, h('div', { style: { flex: '1', minWidth: '180px' } }, maxSel))),
-    isAdmin ? h('button', { class: 'btn big', text: 'التالي: اختيار الترتيب السري ←', disabled: !canStart, onclick: () => D.toSecret() })
-      : h('div', { class: 'empty', text: 'بانتظار المضيف يبدأ الجولة…' }),
-    isAdmin && !canStart ? h('div', { class: 'err', text: 'لازم منظّم + لاعب واحد على الأقل' }) : null), 'lobby-' + Math.random(), true);
-}
-
-/* ---------- شاشة اختيار الترتيب السري ---------- */
-function renderSecret(c) {
-  if (view.coverRound !== S.round) { view.coverRound = S.round; view.coverOk = false; }
-  const org = S.people.find(p => p.id === S.organizerId);
-  const mode = c.orgMissing ? 'missing' : (!c.isOrganizer ? 'wait' : (S.mode === 'local' && !view.coverOk ? 'cover' : 'pick'));
-  const key = `secret-${S.round}-${mode}-${c.isAdmin}`;
-  if (view.key === key) return;
-  let body;
-  if (mode === 'pick') {
-    const arr = createArranger({ setId: S.setId, count: S.count });
-    const approve = h('button', { class: 'btn big', text: '🔒 اعتماد الترتيب السري', onclick: () => {
-      if (!arr.isFull()) { toast('رتّب كل العناصر أولاً ⚠️', 'err'); arr.shake(); return; }
-      approve.disabled = true;
-      if (!D.approveSecret(arr.getSeq())) { approve.disabled = false; toast('تعذّر الاعتماد', 'err'); }
-    } });
-    body = h('section', { class: 'panel' }, h('h3', { text: `🎩 ${org ? org.name : 'المنظّم'}: رتّب العناصر ترتيباً سرياً` }),
-      h('p', { class: 'muted', text: 'اسحب العناصر للخانات (أو اضغط العنصر ثم الخانة). لن يظهر هذا الترتيب لأي لاعب، ولا يمكن تعديله بعد الاعتماد.', style: { marginBottom: '14px' } }),
-      arr.el,
-      h('div', { class: 'actions' }, h('button', { class: 'btn alt', text: '🎲 ترتيب عشوائي', onclick: () => arr.shuffle() }), h('button', { class: 'btn alt', text: 'مسح الكل', onclick: () => arr.clear() })),
-      h('div', { style: { marginTop: '12px' } }, approve));
-  } else if (mode === 'cover') {
-    body = h('section', { class: 'panel', style: { textAlign: 'center' } }, h('div', { class: 'trophy', text: '🙈' }),
-      h('h2', { text: `سلّم الجهاز إلى المنظّم: ${org ? org.name : ''}` }),
-      h('p', { class: 'muted', text: 'لازم ما يشوف الشاشة أحد غيره.', style: { margin: '8px 0 16px' } }),
-      h('button', { class: 'btn big', text: 'أنا المنظّم، أظهر الشاشة', onclick: () => { view.coverOk = true; render(); } }));
-  } else if (mode === 'missing') {
-    body = h('section', { class: 'panel', style: { textAlign: 'center' } }, orgBanner(c));
-  } else {
-    body = h('section', { class: 'panel', style: { textAlign: 'center' } }, h('div', { class: 'trophy', text: '🎩' }),
-      h('h2', { text: `${org ? org.name : 'المنظّم'} يختار الترتيب السري` }),
-      h('p', { class: 'muted dots', style: { marginTop: '8px' } }, 'انتظر شوي', h('span', { text: '.' }), h('span', { text: '.' }), h('span', { text: '.' })),
-      c.isAdmin ? h('button', { class: 'btn alt sm', style: { marginTop: '14px' }, text: 'العودة للإعداد', onclick: () => D.backToLobby() }) : null);
-  }
-  mount(h('div', null, topbar(c, roomChips()), body), key);
-}
-
-function renderAborted(c) {
-  mount(h('div', null, topbar(c, roomChips()), h('section', { class: 'panel', style: { textAlign: 'center' } },
-    h('div', { class: 'trophy', text: '⚠️' }), h('h2', { text: 'تعطّلت الجولة' }),
-    h('p', { class: 'muted', text: 'انقطع المنظّم أو أُعيد تحميل صفحته، فضاع الترتيب السري. لازم تبدأ جولة جديدة.', style: { margin: '8px 0 16px' } }),
-    c.isAdmin ? h('button', { class: 'btn', text: 'العودة للإعداد', onclick: () => D.backToLobby() }) : h('p', { class: 'muted', text: 'بانتظار المضيف…' }))), 'aborted-' + S.round);
-}
-
-/* ---------- شاشة اللعب ---------- */
-function histRow(a) {
-  const byId = Object.fromEntries(itemsFor(S).map(i => [i.id, i]));
-  return h('div', { class: 'hrow' + (a.score === S.count ? ' win' : '') },
-    h('span', { class: 'hn', text: a.n }), h('span', { class: 'hp', text: a.name + (S.mode === 'online' && a.pid === (D.cx().myId) ? ' (أنت)' : '') }),
-    h('span', { class: 'hs' }, a.seq.map(id => byId[id] ? mini(byId[id]) : '?')),
-    h('span', { class: 'score', text: `${a.score}/${S.count}`, style: { background: `hsl(${Math.round(120 * a.score / S.count)} 70% 58%)` } }));
-}
-
-function buildPlay(c) {
-  const p = { attCount: null, histCount: -1, layerId: '', winHidden: false, confettiRound: -1, localPending: null };
-  p.arr = createArranger({ setId: S.setId, count: S.count });
-  p.banner = h('div', { class: 'banner' });
-  p.chips = h('div', { class: 'chips' });
-  p.progT = h('div', { class: 't' });
-  p.bar = h('i');
-  p.warn = h('div');
-  p.confirm = h('button', { class: 'btn', text: '✅ تأكيد الترتيب', onclick: () => {
-    if (!p.arr.isFull()) { toast('أكمل جميع الخانات أولاً ⚠️', 'err'); p.arr.shake(); return; }
-    const r = D.submitAttempt(p.arr.getSeq());
-    if (!r) toast('تعذّر إرسال المحاولة', 'err'); else if (S.mode === 'online') updatePlay(D.cx());
-  } });
-  p.clear = h('button', { class: 'btn alt', text: 'مسح', onclick: () => p.arr.clear() });
-  p.end = h('button', { class: 'btn alt', text: '🏁 إنهاء الجولة وكشف الترتيب', onclick: () => { if (confirm('إنهاء الجولة وكشف الترتيب السري؟')) D.endRound(); } });
-  p.hist = h('div', { class: 'hist' });
-  p.endbar = h('div', { class: 'endbar' }, h('button', { class: 'btn gold', text: '🏆 عرض النتيجة', onclick: () => { p.winHidden = false; syncLayer(D.cx()); updatePlay(D.cx()); } }));
-  p.endbar.hidden = true;
-  p.round = h('span', { class: 'chip' });
-  p.node = h('div', null,
-    topbar(c, [S.mode === 'online' ? h('span', { class: 'chip' }, 'الغرفة ', h('b', { text: S.code })) : h('span', { class: 'chip', text: 'جهاز واحد' }), p.round]),
-    p.warn, p.banner, p.chips,
-    h('div', { class: 'grid' },
-      h('section', { class: 'panel' }, h('div', { class: 'prog' }, p.progT, h('div', { class: 'bar' }, p.bar)), p.arr.el,
-        h('div', { class: 'actions' }, p.confirm, p.clear), h('div', { class: 'actions' }, p.end)),
-      h('section', { class: 'panel' }, h('h3', { text: '📜 سجل المحاولات' }), p.hist)),
-    p.endbar);
-  if (S.mode === 'local' && S.attempts.length === 0) p.localPending = { type: 'start' };
-  view.p = p;
-  mount(p.node, 'play-' + S.round);
-  view.p = p;
-}
-
-function renderPlay(c) {
-  if (!view.p || view.key !== 'play-' + S.round) buildPlay(c);
-  updatePlay(c);
-}
-
-function flash(a) {
-  const f = $('#flash');
-  f.replaceChildren(h('div', { class: 'pop' }, h('small', { text: a.name }), h('b', { text: `${a.score} من ${S.count}` })));
-  f.classList.add('show'); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove('show'), 2300);
-}
-
-function updatePlay(c) {
-  const p = view.p; if (!p) return;
-  const n = S.attempts.length, total = S.count, finished = S.phase === 'finished';
-  const cur = S.people.find(x => x.id === c.currentId);
-  p.round.textContent = 'الجولة ' + S.round;
-  p.warn.replaceChildren(orgBanner(c) || '');
-
-  // لافتة الدور
-  p.banner.className = 'banner';
-  if (finished) { p.banner.textContent = 'انتهت الجولة'; p.banner.classList.add('done'); }
-  else if (c.local) p.banner.textContent = `الدور الآن: ${cur ? cur.name : ''}`;
-  else if (c.myTurn) { p.banner.textContent = '🎯 دورك الآن! رتّب العناصر وأكّد'; p.banner.classList.add('mine'); }
-  else if (c.isOrganizer) p.banner.textContent = `🎩 أنت المنظّم · الدور الآن: ${cur ? cur.name : ''}`;
-  else p.banner.textContent = `الدور الآن: ${cur ? cur.name : ''}`;
-
-  // شارات اللاعبين
-  const counts = {}; S.attempts.forEach(a => counts[a.pid] = (counts[a.pid] || 0) + 1);
-  p.chips.replaceChildren(...(S.turnOrder || []).map(id => {
-    const pp = S.people.find(x => x.id === id);
-    return h('span', { class: 'pchip' + (id === c.currentId && !finished ? ' cur' : '') + (id === c.myId ? ' me' : ''), text: `${pp ? pp.name : '—'} · ${counts[id] || 0}` });
-  }));
-
-  // التقدم
-  const best = S.attempts.reduce((m, a) => Math.max(m, a.score), 0);
-  p.progT.replaceChildren(h('span', { text: S.maxAttempts ? `المحاولة ${Math.min(n + (finished ? 0 : 1), S.maxAttempts)} من ${S.maxAttempts}` : `عدد المحاولات: ${n}` }), h('span', { text: `أفضل نتيجة: ${best}/${total}` }));
-  p.bar.style.width = (best / total * 100) + '%';
-
-  // السجل
-  if (p.histCount !== n) {
-    p.histCount = n;
-    p.hist.replaceChildren(...(n ? S.attempts.map(histRow) : [h('div', { class: 'empty', text: 'ما فيه محاولات للحين' })]));
-    p.hist.scrollTop = p.hist.scrollHeight;
-  }
-
-  // اللوحة: تبدأ من آخر ترتيب ولا تُصفَّر عند تغيّر الدور
-  if (p.attCount !== n) {
-    const prev = p.attCount; p.attCount = n;
-    const last = S.attempts[n - 1];
-    p.arr.load(last ? last.seq : []);
-    if (prev !== null && n > prev && last && S.phase === 'playing') {
-      if (c.local) p.localPending = { type: 'result', a: last }; else flash(last);
-    }
-  }
-  const blocked = c.local && p.localPending;
-  const editable = S.phase === 'playing' && c.myTurn && !S.waiting && !blocked && !c.orgMissing;
-  p.arr.setReadonly(!editable);
-  p.confirm.disabled = !editable; p.clear.disabled = !editable;
-  p.confirm.textContent = S.waiting ? '⏳ بانتظار النتيجة…' : '✅ تأكيد الترتيب';
-  p.end.hidden = !(S.phase === 'playing' && c.isOrganizer && !c.orgMissing);
-  p.endbar.hidden = !(finished && p.winHidden);
-  syncLayer(c);
-}
-
-function nextPlayerName() { const id = currentPlayerId(S), x = S.people.find(p => p.id === id); return x ? x.name : ''; }
-function syncLayer(c) {
-  const p = view.p; if (!p) return;
-  let id = '';
-  if (S.phase === 'finished' && S.result && !p.winHidden) id = 'win-' + c.isAdmin;
-  else if (c.local && p.localPending && S.phase === 'playing') id = 'modal-' + p.localPending.type + '-' + (p.localPending.a ? p.localPending.a.n : 0);
-  if (p.layerId === id) return;
-  p.layerId = id;
-  if (id.startsWith('win')) {
-    setLayer(winCard(c));
-    if (S.result.reason === 'win' && p.confettiRound !== S.round) { p.confettiRound = S.round; confetti(); }
-  } else if (id) setLayer(localModal());
-  else setLayer(null);
-}
-
-function localModal() {
-  const p = view.p, m = p.localPending;
-  const go = () => { p.localPending = null; updatePlay(D.cx()); };
-  if (m.type === 'start') return [h('div', { class: 'trophy', text: '🔒' }), h('h2', { text: 'تم اعتماد الترتيب السري' }),
-    h('p', { class: 'muted', text: 'سلّم الجهاز إلى:' }), h('div', { class: 'bigscore', style: { fontSize: '34px' }, text: nextPlayerName() }), h('button', { class: 'btn big', text: 'ابدأ', onclick: go })];
-  return [h('p', { class: 'muted', text: `نتيجة ${m.a.name}` }), h('div', { class: 'bigscore', text: `${m.a.score} من ${S.count}` }),
-    h('p', { class: 'muted', text: 'الدور التالي:' }), h('h2', { text: nextPlayerName() }), h('button', { class: 'btn big', text: 'متابعة', onclick: go })];
-}
-
-function winCard(c) {
-  const p = view.p, r = S.result, win = r.reason === 'win';
-  const byId = Object.fromEntries(itemsFor(S).map(i => [i.id, i]));
-  return [
-    h('div', { class: 'trophy', text: win ? '🏆' : '🏁' }),
-    h('h2', { text: win ? `الفائز: ${r.winnerName}` : (r.reason === 'limit' ? 'انتهت المحاولات بدون فائز' : 'أنهى المنظّم الجولة') }),
-    win ? h('p', { text: `اكتشف الترتيب السري في المحاولة رقم ${r.winnerAttempt}` }) : null,
-    h('div', { class: 'reveal' }, h('b', { text: 'الترتيب السري' }),
-      h('div', { class: 'rl' }, r.revealed.map((id, i) => byId[id] ? h('div', { class: 'ri' }, mini(byId[id]), h('span', { text: `${i + 1}. ${byId[id].label}` })) : null))),
-    h('p', { class: 'muted', text: `إجمالي المحاولات: ${S.attempts.length}`, style: { marginBottom: '14px' } }),
-    h('div', { class: 'stack' },
-      c.isAdmin ? [h('button', { class: 'btn', text: '🔁 جولة جديدة بنفس الإعدادات (ترتيب سري جديد)', onclick: () => D.sameSettings() }),
-        h('button', { class: 'btn alt', text: '⚙️ تعديل المجموعة/العدد/اللاعبين/الأسماء', onclick: () => D.backToLobby() })]
-        : h('p', { class: 'muted', text: 'بانتظار المضيف يبدأ جولة جديدة…' }),
-      h('button', { class: 'ghost', text: 'عرض السجل', onclick: () => { p.winHidden = true; updatePlay(D.cx()); } })) ];
-}
-
-function confetti() {
-  const cv = $('#confetti'), ctx = cv.getContext('2d');
-  cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ['#ff5d73', '#ffd166', '#4cc9f0', '#80ed99', '#c77dff'];
-  const ps = Array.from({ length: 130 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, s: 5 + Math.random() * 7, c: cols[Math.floor(Math.random() * cols.length)], r: Math.random() * 6 }));
-  const t0 = performance.now();
-  (function f(t) {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ps.forEach(q => { q.x += q.vx; q.y += q.vy; q.r += .1; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.fillStyle = q.c; ctx.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .6); ctx.restore(); });
-    if (t - t0 < 3500) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height);
-  })(t0);
-}
-
-showHome();
+const mods=JSON.parse(document.getElementById('f7-mods').textContent),urls={};
+function load(k){if(urls[k])return urls[k];const code=mods[k].replace(/@@([^@]+)@@/g,(_,d)=>load(d));return urls[k]=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))}
+import(load('js/main.js')).catch(e=>{console.error(e);document.getElementById('app').textContent='تعذّر تشغيل اللعبة: '+e.message});
 </script>
 </body>
 </html>
